@@ -3,7 +3,31 @@
   const list = document.getElementById('post-list');
   const listView = document.getElementById('list-view');
   const articleView = document.getElementById('article-view');
-  const fmt = d => new Date(d).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+
+  // ===== AUTO DATE & TIME FUNCTIONS =====
+  // If date is "today" or empty, uses today's date automatically
+  const fmt = (d) => {
+    const dateObj = (!d || d.toLowerCase() === 'today') ? new Date() : new Date(d);
+    return dateObj.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  };
+
+  // Date + Time together (e.g., "Dec 22, 2026 · 02:30 PM")
+  const fmtWithTime = (d) => {
+    const dateObj = (!d || d.toLowerCase() === 'today') ? new Date() : new Date(d);
+    return dateObj.toLocaleString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+  // ======================================
+
   let posts = [];
 
   // Theme (shared with portfolio)
@@ -36,7 +60,7 @@
         <span class="pc-cat">${p.category}</span>
         <h3>${p.title}</h3>
         <p>${p.excerpt}</p>
-        <div class="pc-foot"><span>${fmt(p.date)} · ${p.readTime}</span><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="pc-foot"><span>${fmtWithTime(p.date)} · ${p.readTime}</span><i class="fa-solid fa-arrow-right"></i></div>
       </a>`).join('');
   }
 
@@ -47,7 +71,9 @@
       const md = await (await fetch('articles/' + p.file)).text();
       document.getElementById('article-cat').textContent = p.category;
       document.getElementById('article-title').textContent = p.title;
-      document.getElementById('article-meta').innerHTML = `<span><i class="fa-regular fa-calendar"></i> ${fmt(p.date)}</span><span><i class="fa-regular fa-clock"></i> ${p.readTime}</span>`;
+      document.getElementById('article-meta').innerHTML = `
+        <span><i class="fa-regular fa-calendar"></i> ${fmtWithTime(p.date)}</span>
+        <span><i class="fa-regular fa-clock"></i> ${p.readTime}</span>`;
       document.getElementById('article-body').innerHTML = marked.parse(md);
       listView.hidden = true; articleView.hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -2,7 +2,20 @@
 (() => {
   const box = document.getElementById('latest-posts');
   if (!box) return;
-  const fmt = d => new Date(d).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+
+  // ===== AUTO DATE & TIME FUNCTION =====
+  const fmtWithTime = (d) => {
+    const dateObj = (!d || d.toLowerCase() === 'today') ? new Date() : new Date(d);
+    return dateObj.toLocaleString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+  // ======================================
+
   fetch('articles/index.json')
     .then(r => r.json())
     .then(({ posts }) => {
@@ -11,7 +24,7 @@
           <span class="pc-cat">${p.category}</span>
           <h3>${p.title}</h3>
           <p>${p.excerpt}</p>
-          <div class="pc-foot"><span>${fmt(p.date)} · ${p.readTime}</span><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="pc-foot"><span>${fmtWithTime(p.date)} · ${p.readTime}</span><i class="fa-solid fa-arrow-right"></i></div>
         </a>`).join('');
     })
     .catch(() => { box.innerHTML = '<p class="post-empty">No articles published yet — add one to <code>articles/index.json</code>.</p>'; });

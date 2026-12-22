@@ -5,7 +5,7 @@
       "file": "laravel-service-container.md",
       "title": "Demystifying the Laravel Service Container",
       "category": "Backend · Laravel",
-      "date": "2026-12-18",
+      "date": "today",
       "readTime": "6 min read",
       "excerpt": "How dependency injection and the service container keep large Laravel apps testable and decoupled — with practical binding examples."
     },
@@ -14,7 +14,7 @@
       "file": "n-plus-one-query.md",
       "title": "Killing the N+1 Query Problem in Laravel",
       "category": "Performance · Databases",
-      "date": "2026-12-10",
+      "date": "today",
       "readTime": "5 min read",
       "excerpt": "A hands-on look at how Eloquent accidentally fires hundreds of queries, and how eager loading fixes it — measured, not guessed."
     }
