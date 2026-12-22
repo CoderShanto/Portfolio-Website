@@ -1,0 +1,67 @@
+/* Loads index.json, renders list, renders Markdown articles */
+(() => {
+  const list = document.getElementById('post-list');
+  const listView = document.getElementById('list-view');
+  const articleView = document.getElementById('article-view');
+  const fmt = d => new Date(d).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+  let posts = [];
+
+  // Theme (shared with portfolio)
+  const tb = document.querySelector('.theme-toggle');
+  const saved = localStorage.getItem('portfolio-theme');
+  if (saved === 'light' || saved === 'dark') document.body.dataset.theme = saved;
+  const setBtn = () => tb.innerHTML = document.body.dataset.theme === 'light'
+    ? '<i class="fa-regular fa-sun" aria-hidden="true"></i>' : '<i class="fa-regular fa-moon" aria-hidden="true"></i>';
+  setBtn();
+  tb.addEventListener('click', () => {
+    document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('portfolio-theme', document.body.dataset.theme); setBtn();
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  async function loadPosts() {
+    try {
+      const res = await fetch('articles/index.json');
+      posts = (await res.json()).posts;
+      renderList();
+      route();
+    } catch (e) {
+      list.innerHTML = '<p class="post-empty">Could not load articles. Are you running via Live Server (not file://)?</p>';
+    }
+  }
+
+  function renderList() {
+    list.innerHTML = posts.map(p => `
+      <a class="post-card" href="blog.html#${p.slug}">
+        <span class="pc-cat">${p.category}</span>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+        <div class="pc-foot"><span>${fmt(p.date)} · ${p.readTime}</span><i class="fa-solid fa-arrow-right"></i></div>
+      </a>`).join('');
+  }
+
+  async function openPost(slug) {
+    const p = posts.find(x => x.slug === slug);
+    if (!p) { showList(); return; }
+    try {
+      const md = await (await fetch('articles/' + p.file)).text();
+      document.getElementById('article-cat').textContent = p.category;
+      document.getElementById('article-title').textContent = p.title;
+      document.getElementById('article-meta').innerHTML = `<span><i class="fa-regular fa-calendar"></i> ${fmt(p.date)}</span><span><i class="fa-regular fa-clock"></i> ${p.readTime}</span>`;
+      document.getElementById('article-body').innerHTML = marked.parse(md);
+      listView.hidden = true; articleView.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      document.getElementById('article-body').innerHTML = '<p>Could not load this article.</p>';
+    }
+  }
+
+  function showList() { listView.hidden = false; articleView.hidden = true; }
+  function route() {
+    const slug = location.hash.replace('#', '');
+    if (slug && posts.some(p => p.slug === slug)) openPost(slug); else showList();
+  }
+  document.getElementById('back-btn').addEventListener('click', e => { e.preventDefault(); history.pushState(null,'',location.pathname); showList(); });
+  window.addEventListener('hashchange', route);
+  loadPosts();
+})();

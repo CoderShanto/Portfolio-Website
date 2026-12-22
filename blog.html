@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Journal — Mahmudul Hasan Shanto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body data-theme="dark">
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">shanto<span>.dev</span></a>
+      <ul class="menu"><li><a href="index.html">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#engineering">Engineering</a></li><li><a href="blog.html" class="active">Journal</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+      <button class="theme-toggle" type="button" aria-label="Toggle theme"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+    </nav>
+  </header>
+
+  <main class="blog-main container">
+    <!-- LIST VIEW -->
+    <section id="list-view">
+      <div class="section-heading">
+        <p class="section-kicker">Engineering journal</p>
+        <h1>Learn. Document. <span class="gradient-text">Improve.</span></h1>
+        <p class="section-intro">Notes from building software — backend architecture, Laravel, APIs, AI and the lessons in between.</p>
+      </div>
+      <div class="post-grid" id="post-list"><p class="post-empty">Loading articles…</p></div>
+    </section>
+
+    <!-- ARTICLE VIEW -->
+    <article id="article-view" hidden>
+      <a class="back-link" href="blog.html" id="back-btn"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+      <header class="article-head">
+        <p class="section-kicker" id="article-cat"></p>
+        <h1 id="article-title"></h1>
+        <div class="article-meta" id="article-meta"></div>
+      </header>
+      <div class="article-body panel" id="article-body"></div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="index.html">shanto<span>.dev</span></a>
+      <p>© <span id="year"></span> Mahmudul Hasan Shanto.</p>
+      <a href="index.html" class="back-top">Back to portfolio ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="blog.js" defer></script>
+</body>
+</html>
