@@ -64,19 +64,36 @@
       </a>`).join('');
   }
 
-  async function openPost(slug) {
+    async function openPost(slug) {
     const p = posts.find(x => x.slug === slug);
     if (!p) { showList(); return; }
+    
     try {
+      // ১. আর্টিকেলের Markdown ফাইলটি ফেচ (Fetch) করা
       const md = await (await fetch('articles/' + p.file)).text();
+      
+      // ২. অটোমেটিক Read Time ক্যালকুলেট করা
+      const words = md.trim().split(/\s+/).length; // মোট শব্দ সংখ্যা গুনা
+      const mins = Math.max(1, Math.round(words / 225)); // ২২৫ শব্দ = ১ মিনিট ধরে হিসাব
+      
+      // ৩. HTML-এ ডাটা বসানো
       document.getElementById('article-cat').textContent = p.category;
       document.getElementById('article-title').textContent = p.title;
+      
+      // এখানে এখন অটোমেটিক ক্যালকুলেট করা 'mins' ব্যবহার হচ্ছে
       document.getElementById('article-meta').innerHTML = `
         <span><i class="fa-regular fa-calendar"></i> ${fmtWithTime(p.date)}</span>
-        <span><i class="fa-regular fa-clock"></i> ${p.readTime}</span>`;
+        <span><i class="fa-regular fa-clock"></i> ${mins} min read</span>
+      `;
+      
+      // ৪. মার্কডাউন কে HTML এ কনভার্ট করে দেখানো
       document.getElementById('article-body').innerHTML = marked.parse(md);
-      listView.hidden = true; articleView.hidden = false;
+      
+      // ৫. ভিউ চেঞ্জ করা এবং উপরে স্ক্রল করা
+      listView.hidden = true; 
+      articleView.hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      
     } catch (e) {
       document.getElementById('article-body').innerHTML = '<p>Could not load this article.</p>';
     }
