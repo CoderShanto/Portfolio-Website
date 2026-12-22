@@ -9,37 +9,174 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    /* --- SUPER 3D & GLASSMORPHISM CSS --- */
+    :root {
+      --bg-dark: #080b12;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --accent: #35d6d0;
+      --accent-glow: rgba(53, 214, 208, 0.3);
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      perspective: 1000px; /* Essential for 3D effects */
+    }
+
+    /* 3D Canvas Background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    
+    /* Typography */
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), #8ba5c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(8, 11, 18, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0; }
+    .logo { font-family: 'Space Grotesk'; font-size: 1.5rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .menu { display: flex; list-style: none; gap: 2rem; }
+    .menu a { color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+    .menu a:hover { color: var(--accent); }
+
+    /* Sections */
+    .section-shell { padding: 8rem 0; min-height: 100vh; display: flex; align-items: center; }
+    
+    /* 3D GLASSMORPHISM CARDS */
+    .panel, .project-card, .explore-card, .education-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+      transform-style: preserve-3d; /* Key for 3D children */
+    }
+
+    /* 3D Hover Effect applied via JS, but base transition here */
+    .tilt-card:hover {
+      box-shadow: 0 20px 40px rgba(53, 214, 208, 0.15);
+      border-color: rgba(53, 214, 208, 0.3);
+    }
+
+    /* Hero Section */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    
+    .hero-kicker { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+    h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero-description { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; }
+
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem; }
+    .skill-pills span {
+      background: rgba(53, 214, 208, 0.1); border: 1px solid rgba(53, 214, 208, 0.2);
+      padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; color: var(--accent);
+    }
+
+    .hero-actions { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .button {
+      padding: 0.8rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 600;
+      transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .button-primary { background: var(--accent); color: #080b12; }
+    .button-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px var(--accent-glow); }
+    .button-secondary { border: 1px solid var(--glass-border); color: var(--text-primary); }
+    .button-secondary:hover { background: var(--glass-bg); border-color: var(--accent); }
+
+    /* 3D Portrait Frame */
+    .portrait-frame {
+      position: relative; width: 350px; height: 350px; margin: 0 auto;
+      transform-style: preserve-3d;
+    }
+    .profile-image {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 20px;
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      position: relative; z-index: 2;
+    }
+    .portrait-orbit {
+      position: absolute; border: 1px dashed var(--accent); border-radius: 50%;
+      opacity: 0.3; animation: spin 20s linear infinite;
+    }
+    .orbit-one { width: 120%; height: 120%; top: -10%; left: -10%; }
+    .orbit-two { width: 140%; height: 140%; top: -20%; left: -20%; animation-direction: reverse; animation-duration: 30s; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* Project Grid */
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 3rem; }
+    .project-image { display: block; border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem; position: relative; }
+    .project-image img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s ease; }
+    .project-card:hover .project-image img { transform: scale(1.05); }
+    .project-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--accent); margin-bottom: 0.5rem; font-weight: 600; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .tag-row span { font-size: 0.75rem; background: rgba(255,255,255,0.05); padding: 0.3rem 0.8rem; border-radius: 4px; color: var(--text-secondary); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .skill-pills { justify-content: center; }
+      h1 { font-size: 2.5rem; }
+      .menu { display: none; } /* Simplified for demo */
+    }
+  </style>
 </head>
 <body data-theme="dark">
+
+  <!-- 3D Background Canvas -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="logo" href="#home" aria-label="Shanto home">shanto<span>.dev</span></a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <ul class="menu" id="primary-menu">
+    <nav class="nav container">
+      <a class="logo" href="#home">shanto<span>.dev</span></a>
+      <ul class="menu">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#engineering">Engineering</a></li>
         <li><a href="#research">Research</a></li>
-        <li><a href="#explore">Explore</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
-        <i class="fa-regular fa-moon"></i>
-      </button>
     </nav>
   </header>
 
   <main>
     <!-- HERO -->
-    <section class="hero section-shell" id="home">
+    <section class="section-shell" id="home">
       <div class="hero-grid container">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <div class="eyebrow"><span class="status-dot"></span> Software engineering · AI · Research</div>
           <p class="hero-kicker">Hello, I'm Mahmudul Hasan Shanto</p>
           <h1>I build useful software and explore <span class="gradient-text">intelligent systems.</span></h1>
@@ -47,307 +184,203 @@
             Computer Science graduate interested in building reliable full-stack applications,
             exploring AI-powered products, and learning through research and experimentation.
           </p>
-          <div class="skill-pills" aria-label="Core technologies">
+          <div class="skill-pills">
             <span>Laravel & PHP</span><span>React</span><span>JavaScript</span>
             <span>Node.js</span><span>Python</span><span>AI / LLMs</span>
           </div>
           <div class="hero-actions">
             <a class="button button-primary" href="#engineering">Explore my work <i class="fa-solid fa-arrow-right"></i></a>
-            <a class="button button-secondary" href="./mahmud-hasan-shanto-cv.pdf" download="Mahmud_Hasan_Shanto_CV.pdf">
-              <i class="fa-solid fa-download"></i> Download CV
-            </a>
-          </div>
-          <div class="hero-links">
-            <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://www.linkedin.com/in/md-mahmud-hasan-shanto-614b37224/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-            <a href="mailto:mahmudhasanshanto992@gmail.com"><i class="fa-regular fa-envelope"></i> Email</a>
+            <a class="button button-secondary" href="#"><i class="fa-solid fa-download"></i> Download CV</a>
           </div>
         </div>
-        <div class="hero-visual reveal">
+        
+        <!-- 3D Tilt Target -->
+        <div class="hero-visual tilt-card" style="transform-style: preserve-3d;">
           <div class="portrait-frame">
             <div class="portrait-orbit orbit-one"></div>
             <div class="portrait-orbit orbit-two"></div>
-            <img src="assets/ss.jpg" alt="Portrait of Mahmudul Hasan Shanto" class="profile-image">
-            <div class="portrait-caption"><span class="caption-mark"></span><span>Learning · Building · Researching</span></div>
+            <!-- Placeholder image used for demo -->
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Portrait" class="profile-image">
           </div>
-          <div class="floating-note note-top"><i class="fa-solid fa-code"></i><span>Full-stack<br>development</span></div>
-          <div class="floating-note note-bottom"><i class="fa-solid fa-brain"></i><span>AI-driven<br>experimentation</span></div>
-        </div>
-      </div>
-      <a class="scroll-cue" href="#about"><span></span> Scroll to explore</a>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section section-shell" id="about">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">A little about me</p>
-          <h2>Curious by nature.<br><span class="gradient-text">Engineer by practice.</span></h2>
-          <p class="section-intro">I enjoy understanding how systems work, turning ideas into practical products, and continuously improving the way I solve problems.</p>
-        </div>
-        <div class="about-layout">
-          <div class="about-story panel reveal">
-            <p>
-              I'm Mahmudul Hasan Shanto, a Computer Science and Engineering graduate from
-              United International University. My current professional focus is full-stack
-              software engineering, especially backend development, API design, authentication,
-              authorization, and maintainable application architecture.
-            </p>
-            <p>
-              Alongside engineering, I explore AI applications and research topics around
-              language models and retrieval. I also enjoy sharing ideas about technology,
-              innovation, and building through my content journey.
-            </p>
-            <div class="focus-list">
-              <div><span class="focus-icon"><i class="fa-solid fa-layer-group"></i></span><span><b>Engineering</b><small>Backend systems, full-stack applications, and product development.</small></span></div>
-              <div><span class="focus-icon"><i class="fa-solid fa-microscope"></i></span><span><b>Research & AI</b><small>LLMs, retrieval methods, knowledge representation, and experimentation.</small></span></div>
-              <div><span class="focus-icon"><i class="fa-solid fa-shield-halved"></i></span><span><b>Security-minded development</b><small>Authentication, authorization, API protection, and secure application practices.</small></span></div>
-            </div>
-          </div>
-          <aside class="about-side reveal">
-            <div class="education-card panel">
-              <div class="card-topline"><span class="mini-icon"><i class="fa-solid fa-graduation-cap"></i></span><span class="muted-label">Education</span></div>
-              <h3>B.Sc. in Computer Science & Engineering</h3>
-              <p class="accent-text">United International University · Dhaka</p>
-              <div class="education-meta"><span>Graduated: 2026</span><span>CGPA: 3.12 / 4.00</span></div>
-              <p class="card-description">Academic foundations in algorithms, databases, software engineering, and computing systems.</p>
-            </div>
-            <div class="education-card panel">
-              <div class="card-topline"><span class="mini-icon purple"><i class="fa-solid fa-book-open"></i></span><span class="muted-label">Undergraduate thesis</span></div>
-              <h3>KG-Mamba: Medical Question Answering System</h3>
-              <p class="card-description">Explored knowledge-graph integration and structured fact-checking ideas for improving factual reliability in medical question answering.</p>
-              <div class="tag-row"><span>Knowledge Graphs</span><span>NLP</span><span>RAG</span></div>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ENGINEERING -->
-    <section class="section section-shell" id="engineering">
+    <!-- ENGINEERING (Projects with 3D Tilt) -->
+    <section class="section-shell" id="engineering">
       <div class="container">
-        <div class="section-heading section-heading-row reveal">
-          <div><p class="section-kicker">Selected work</p><h2>Engineering <span class="gradient-text">projects.</span></h2></div>
-          <p class="section-intro">A selection of applications and systems I've worked on. Each project represents a chance to practice architecture, implementation, and problem-solving.</p>
+        <div class="section-heading">
+          <p style="color: var(--accent); font-weight: 600;">Selected work</p>
+          <h2>Engineering <span class="gradient-text">projects.</span></h2>
         </div>
+        
         <div class="project-grid">
-          <article class="project-card reveal">
-            <a class="project-image" href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/1.png" alt="EduVerse learning management platform preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
-            <div class="project-content"><div class="project-meta"><span>FULL-STACK · LMS</span><span>01</span></div>
-              <h3>EduVerse — LMS & Collaboration Platform</h3>
-              <p>A learning and collaboration platform with role-aware workflows and REST APIs. The project includes Laravel Sanctum authentication and a multi-role access-control structure.</p>
-              <div class="tag-row"><span>Laravel</span><span>React</span><span>Sanctum</span><span>RBAC</span></div>
-              <div class="project-actions"><a href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/CoderShanto/EduVerse/tree/main" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github"></i></a></div>
+          <article class="project-card tilt-card">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=300&fit=crop" alt="EduVerse"></div>
+            <div class="project-content">
+              <div class="project-meta"><span>FULL-STACK · LMS</span><span>01</span></div>
+              <h3>EduVerse — LMS Platform</h3>
+              <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 1rem 0;">A learning and collaboration platform with role-aware workflows and REST APIs.</p>
+              <div class="tag-row"><span>Laravel</span><span>React</span><span>Sanctum</span></div>
             </div>
           </article>
-          <article class="project-card reveal">
-            <a class="project-image" href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/3.png" alt="FashionX e-commerce platform preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
-            <div class="project-content"><div class="project-meta"><span>FULL-STACK · E-COMMERCE</span><span>02</span></div>
-              <h3>FashionX — E-Commerce Platform</h3>
-              <p>An e-commerce application covering product discovery and order workflows, with a rule-based recommendation concept informed by user behaviour.</p>
-              <div class="tag-row"><span>Laravel</span><span>React</span><span>PostgreSQL</span><span>Analytics</span></div>
-              <div class="project-actions"><a href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/CoderShanto/laravel-react-ecommerce" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github"></i></a></div>
+
+          <article class="project-card tilt-card">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=300&fit=crop" alt="FashionX"></div>
+            <div class="project-content">
+              <div class="project-meta"><span>FULL-STACK · E-COMMERCE</span><span>02</span></div>
+              <h3>FashionX — E-Commerce</h3>
+              <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 1rem 0;">An e-commerce application covering product discovery and order workflows.</p>
+              <div class="tag-row"><span>Laravel</span><span>React</span><span>PostgreSQL</span></div>
             </div>
           </article>
-          <article class="project-card reveal">
-            <a class="project-image" href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer"><img src="assets/2.png" alt="DocScheduler appointment management preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
-            <div class="project-content"><div class="project-meta"><span>MERN · BOOKING</span><span>03</span></div>
-              <h3>DocScheduler — Appointment Management</h3>
-              <p>A patient-doctor appointment workflow with role-based access, media handling, and online payment integration.</p>
+
+          <article class="project-card tilt-card">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=300&fit=crop" alt="DocScheduler"></div>
+            <div class="project-content">
+              <div class="project-meta"><span>MERN · BOOKING</span><span>03</span></div>
+              <h3>DocScheduler</h3>
+              <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 1rem 0;">A patient-doctor appointment workflow with role-based access.</p>
               <div class="tag-row"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></div>
-              <div class="project-actions"><a href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/CoderShanto/DocScheduler-Appointment-Management-System" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github"></i></a></div>
             </div>
           </article>
-          <article class="project-card reveal">
-            <a class="project-image" href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/assetflow.png" alt="AssetFlow asset management preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
-            <div class="project-content"><div class="project-meta"><span>SPRING BOOT · MANAGEMENT</span><span>04</span></div>
-              <h3>AssetFlow — Asset Management</h3>
-              <p>An organizational asset-management system with JWT-based authentication and workflows for tracking assets through their lifecycle.</p>
-              <div class="tag-row"><span>Spring Boot</span><span>JWT</span><span>PostgreSQL</span><span>REST API</span></div>
-              <div class="project-actions"><a href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/CoderShanto/assetflow-management-system" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github"></i></a></div>
-            </div>
-          </article>
-          <article class="project-card project-card-featured reveal">
-            <div class="project-placeholder"><span class="placeholder-symbol"><i class="fa-solid fa-building-circle-check"></i></span><span>IN PROGRESS</span></div>
-            <div class="project-content"><div class="project-meta"><span>AI · SAAS · WORKFLOW</span><span>05</span></div>
-              <h3>OmniCore — AI-powered Work Platform</h3>
-              <p>An evolving platform concept for helping distributed teams coordinate projects, clients, knowledge, and business workflows, with an AI-assisted operations direction.</p>
-              <div class="tag-row"><span>Product Engineering</span><span>RBAC</span><span>AI Integration</span><span>Multi-tenancy</span></div>
-              <p class="project-note">Project details and public links will be added when ready to share.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section class="section section-shell" id="research">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Research & academic interests</p>
-          <h2>Questions worth <span class="gradient-text">investigating.</span></h2>
-          <p class="section-intro">I am interested in practical and reliable AI systems, especially how retrieval, model adaptation, and structured knowledge can improve language-model outputs.</p>
-        </div>
-        <article class="research-feature panel reveal">
-          <div class="research-art"><div class="research-orb"><i class="fa-solid fa-dna"></i></div><span>AI / NLP · RESEARCH IN PROGRESS</span></div>
-          <div class="research-copy">
-            <div class="project-meta"><span>RESEARCH PROJECT</span><span>01</span></div>
-            <h3>MedQwen</h3>
-            <h4>Balancing Clinical Answer Accuracy and Reference Agreement in Compact Language Models via Concept-Weighted Retrieval</h4>
-            <p>Explores concept-weighted retrieval and model adaptation for compact language models in medical question answering, while examining the trade-off between answer accuracy and reference agreement.</p>
-            <div class="tag-row"><span>Qwen2.5-3B</span><span>Retrieval</span><span>DoRA</span><span>NLI</span><span>Healthcare AI</span></div>
-            <p class="research-status"><i class="fa-regular fa-clock"></i> Research in progress — publication status will be updated as the work develops.</p>
-          </div>
-        </article>
-        <div class="interest-grid">
-          <div class="interest-card panel reveal"><i class="fa-solid fa-brain"></i><h3>Language Models</h3><p>Compact LLMs, model adaptation, evaluation, and responsible application.</p></div>
-          <div class="interest-card panel reveal"><i class="fa-solid fa-diagram-project"></i><h3>Retrieval & Knowledge</h3><p>RAG, knowledge graphs, structured evidence, and retrieval quality.</p></div>
-          <div class="interest-card panel reveal"><i class="fa-solid fa-heart-pulse"></i><h3>Applied AI</h3><p>Building useful AI systems for real workflows and domain-specific problems.</p></div>
-        </div>
-        <div class="research-links reveal">
-          <span>Academic profiles</span>
-          <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer">ORCID <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-          <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPLORE -->
-    <section class="section section-shell" id="explore">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Beyond the code</p>
-          <h2>Learning, sharing & <span class="gradient-text">exploring.</span></h2>
-          <p class="section-intro">A few areas I am actively exploring alongside my core software engineering path.</p>
-        </div>
-        <div class="explore-grid">
-          <article class="explore-card panel reveal"><div class="explore-icon"><i class="fa-solid fa-shield-halved"></i></div><span class="explore-label">LEARNING TRACK</span><h3>Application Security</h3><p>Developing a security-minded engineering approach through secure authentication, authorization, API security, and practical web security learning.</p><div class="tag-row"><span>OWASP</span><span>API Security</span><span>Secure Coding</span></div></article>
-          <article class="explore-card panel reveal"><div class="explore-icon purple"><i class="fa-solid fa-video"></i></div><span class="explore-label">CONTENT JOURNEY</span><h3>Building & Beyond</h3><p>Exploring technology, AI, innovation, and the stories behind products and ideas through research-driven content.</p><div class="tag-row"><span>Technology</span><span>AI</span><span>Innovation</span></div><p class="project-note">Channel and video links can be added here when published.</p></article>
-          <article class="explore-card panel reveal"><div class="explore-icon green"><i class="fa-solid fa-code-branch"></i></div><span class="explore-label">CONTINUOUS PRACTICE</span><h3>Problem Solving</h3><p>Strengthening computer science fundamentals and algorithmic thinking through consistent DSA practice.</p><div class="tag-row"><span>DSA</span><span>OOP</span><span>Problem Solving</span></div></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section section-shell contact-section" id="contact">
-      <div class="container">
-        <div class="contact-panel panel reveal">
-          <p class="section-kicker">Have a project or an idea?</p>
-          <h2>Let's connect and <span class="gradient-text">build something meaningful.</span></h2>
-          <p class="contact-copy">I'm open to discussing software engineering opportunities, research conversations, and thoughtful collaborations.</p>
-          <a class="button button-primary" href="mailto:mahmudhasanshanto992@gmail.com">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
-          <div class="contact-socials">
-            <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/md-mahmud-hasan-shanto-614b37224/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://leetcode.com/u/sshanto12344321/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fa-solid fa-code"></i></a>
-            <a href="mailto:mahmudhasanshanto992@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><a class="logo" href="#home">shanto<span>.dev</span></a><p>© <span id="year"></span> Mahmudul Hasan Shanto. Built with curiosity and purpose.</p><a href="#home" class="back-top">Back to top ↑</a></div></footer>
-
+  <!-- Three.js Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
   <script>
-    // Theme preference
-    const themeButton = document.querySelector('.theme-toggle');
-    const savedTheme = localStorage.getItem('portfolio-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') document.body.dataset.theme = savedTheme;
-    function updateThemeButton() {
-      const light = document.body.dataset.theme === 'light';
-      themeButton.innerHTML = light ? '<i class="fa-regular fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
-      themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    }
-    updateThemeButton();
-    themeButton.addEventListener('click', () => {
-      document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('portfolio-theme', document.body.dataset.theme);
-      updateThemeButton();
-    });
-
-    // Mobile navigation
-    const menuToggle = document.querySelector('.menu-toggle');
-    const menu = document.querySelector('.menu');
-    menuToggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
-    });
-    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      menu.classList.remove('is-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    }));
-
-    // Reveal elements as they enter the viewport
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Lightweight Three.js background; page remains usable if WebGL is unavailable.
+    // ==========================================
+    // 1. SUPER 3D BACKGROUND (Three.js)
+    // ==========================================
     const canvas = document.getElementById('bg-canvas');
     if (window.THREE && canvas) {
-      try {
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 300);
-        camera.position.z = 42;
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-        renderer.setSize(window.innerWidth, window.innerHeight);
+      const scene = new THREE.Scene();
+      // Fog for depth
+      scene.fog = new THREE.FogExp2(0x080b12, 0.002);
 
-        const geometry = new THREE.IcosahedronGeometry(13, 1);
-        const material = new THREE.MeshBasicMaterial({ color: 0x35d6d0, wireframe: true, transparent: true, opacity: 0.075 });
-        const shape = new THREE.Mesh(geometry, material);
-        shape.position.set(19, -3, -8);
-        scene.add(shape);
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 50;
 
-        const points = new THREE.BufferGeometry();
-        const count = 850;
-        const positions = new Float32Array(count * 3);
-        for (let i = 0; i < positions.length; i += 3) {
-          positions[i] = (Math.random() - 0.5) * 130;
-          positions[i + 1] = (Math.random() - 0.5) * 100;
-          positions[i + 2] = (Math.random() - 0.5) * 80;
-        }
-        points.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        const stars = new THREE.Points(points, new THREE.PointsMaterial({ color: 0x8ba5c8, size: 0.12, transparent: true, opacity: 0.55 }));
-        scene.add(stars);
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-        let frame;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function animate() {
-          if (!reducedMotion) {
-            shape.rotation.x += 0.0008;
-            shape.rotation.y += 0.0012;
-            stars.rotation.y += 0.00008;
-          }
-          renderer.render(scene, camera);
-          frame = requestAnimationFrame(animate);
-        }
-        animate();
-        window.addEventListener('resize', () => {
-          camera.aspect = window.innerWidth / window.innerHeight;
-          camera.updateProjectionMatrix();
-          renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) cancelAnimationFrame(frame);
-          else animate();
-        });
-      } catch (error) {
-        console.warn('Decorative background could not be initialized.', error);
+      // Create a dynamic particle network (Constellation)
+      const particlesGeometry = new THREE.BufferGeometry();
+      const particlesCount = 1500;
+      const posArray = new Float32Array(particlesCount * 3);
+
+      for(let i = 0; i < particlesCount * 3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 150; // Spread
       }
+
+      particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+      // Custom-looking particle material
+      const particlesMaterial = new THREE.PointsMaterial({
+        size: 0.15,
+        color: 0x35d6d0,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending
+      });
+
+      const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+      scene.add(particlesMesh);
+
+      // Add a secondary geometric shape (Icosahedron wireframe)
+      const geoGeometry = new THREE.IcosahedronGeometry(15, 1);
+      const geoMaterial = new THREE.MeshBasicMaterial({ 
+        color: 0x8ba5c8, 
+        wireframe: true, 
+        transparent: true, 
+        opacity: 0.05 
+      });
+      const geoMesh = new THREE.Mesh(geoGeometry, geoMaterial);
+      geoMesh.position.set(20, -10, -20);
+      scene.add(geoMesh);
+
+      // Mouse interaction for 3D background
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetX = 0;
+      let targetY = 0;
+
+      const windowHalfX = window.innerWidth / 2;
+      const windowHalfY = window.innerHeight / 2;
+
+      document.addEventListener('mousemove', (event) => {
+        mouseX = (event.clientX - windowHalfX);
+        mouseY = (event.clientY - windowHalfY);
+      });
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsedTime = clock.getElapsedTime();
+
+        targetX = mouseX * 0.001;
+        targetY = mouseY * 0.001;
+
+        // Smooth rotation based on mouse
+        particlesMesh.rotation.y += 0.001;
+        particlesMesh.rotation.x += 0.0005;
+        
+        // Add subtle wave motion to particles
+        particlesMesh.rotation.y += 0.05 * (targetX - particlesMesh.rotation.y);
+        particlesMesh.rotation.x += 0.05 * (targetY - particlesMesh.rotation.x);
+
+        geoMesh.rotation.x += 0.002;
+        geoMesh.rotation.y += 0.003;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
     }
+
+    // ==========================================
+    // 2. 3D TILT EFFECT FOR CARDS (Vanilla JS)
+    // ==========================================
+    const tiltCards = document.querySelectorAll('.tilt-card');
+
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        // Calculate rotation (max 15 degrees)
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = ((y - centerY) / centerY) * -10; // Invert for natural tilt
+        const rotateY = ((x - centerX) / centerX) * 10;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        // Reset smoothly
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+        card.style.transition = 'transform 0.5s ease';
+      });
+      
+      card.addEventListener('mouseenter', () => {
+        // Remove transition delay on enter for snappy response
+        card.style.transition = 'none';
+      });
+    });
   </script>
 </body>
 </html>
