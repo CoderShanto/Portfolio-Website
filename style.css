@@ -345,3 +345,42 @@ a:focus-visible, button:focus-visible {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Engineering Case Studies */
+
+.case-study-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.case-study-content > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.case-study-content strong {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.case-study-content p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.case-study-footer {
+    margin-top: 28px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .case-study-content {
+        gap: 13px;
+    }
+}

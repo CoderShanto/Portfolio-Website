@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mahmudul Hasan Shanto is a software engineer focused on full-stack development, backend systems, and applied AI research.">
+  <meta name="theme-color" content="#080b12">
+  <meta property="og:title" content="Mahmudul Hasan Shanto | Software Engineer">
+  <meta property="og:description" content="Full-stack engineering, backend systems, and applied AI research.">
+  <meta property="og:type" content="website">
+  <title>Mahmudul Hasan Shanto | Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body data-theme="dark">
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Shanto home">shanto<span>.dev</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="menu" id="primary-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#research">Research &amp; AI</a></li>
+        <li><a href="#journal">Engineering Journal</a></li>
+        <!-- <li><a href="#beyond">Beyond Code</a></li> -->
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+        <i class="fa-regular fa-moon" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="status-dot"></span> Software engineering · Full-stack development</div>
+          <p class="hero-kicker">Hello, I'm Mahmudul Hasan Shanto</p>
+          <h1>I build reliable software for <span class="gradient-text">real-world problems.</span></h1>
+          <p class="hero-description">
+            Software engineer focused on full-stack development, backend systems, and building
+            maintainable applications. I also explore applied AI and research to understand how
+            intelligent systems can solve practical problems.
+          </p>
+          <div class="skill-pills" aria-label="Core technologies">
+            <span>Laravel &amp; PHP</span><span>React</span><span>JavaScript</span>
+            <span>Node.js</span><span>MongoDB</span><span>REST APIs</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#engineering">Explore my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="button button-secondary" href="./mahmud-hasan-shanto-cv.pdf" download="Mahmud_Hasan_Shanto_CV.pdf">
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download CV
+            </a>
+          </div>
+          <div class="hero-links">
+            <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+            <a href="https://www.linkedin.com/in/md-mahmud-hasan-shanto-614b37224/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <a href="mailto:mahmudhasanshanto992@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="portrait-frame">
+            <div class="portrait-orbit orbit-one"></div>
+            <div class="portrait-orbit orbit-two"></div>
+            <img src="assets/ss.jpg" alt="Portrait of Mahmudul Hasan Shanto" class="profile-image">
+            <div class="portrait-caption"><span class="caption-mark"></span><span>Learning · Building · Improving</span></div>
+          </div>
+          <div class="floating-note note-top"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Full-stack<br>engineering</span></div>
+          <div class="floating-note note-bottom"><i class="fa-solid fa-brain" aria-hidden="true"></i><span>Applied AI<br>exploration</span></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> Scroll to explore</a>
+    </section>
+
+    <section class="section section-shell" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">A little about me</p>
+          <h2>Curious by nature.<br><span class="gradient-text">Engineer by practice.</span></h2>
+          <p class="section-intro">I enjoy understanding how systems work, turning ideas into practical products, and continuously improving the way I solve problems.</p>
+        </div>
+        <div class="about-layout">
+          <div class="about-story panel reveal">
+            <p>
+              I'm Mahmudul Hasan Shanto, a Computer Science and Engineering graduate from
+              United International University. My primary professional focus is full-stack
+              software engineering, with particular interest in backend development, API design,
+              authentication, authorization, database-driven applications, and maintainable architecture.
+            </p>
+            <p>
+              Alongside software engineering, I explore applied AI and research topics around
+              language models and retrieval. I also enjoy communicating ideas about technology,
+              innovation, and building through my content journey.
+            </p>
+            <div class="focus-list">
+              <div><span class="focus-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span><b>Full-stack Engineering</b><small>Backend systems, frontend applications, REST APIs, and product development.</small></span></div>
+              <div><span class="focus-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span><span><b>AI &amp; Applied Research</b><small>LLMs, retrieval methods, knowledge representation, and experimentation.</small></span></div>
+              <div><span class="focus-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span><b>Security-minded Engineering</b><small>Authentication, authorization, API protection, and secure application practices.</small></span></div>
+              <div><span class="focus-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span><span><b>Problem Solving</b><small>Computer science fundamentals, debugging, algorithms, and analytical thinking.</small></span></div>
+            </div>
+          </div>
+          <aside class="about-side reveal">
+            <div class="education-card panel">
+              <div class="card-topline"><span class="mini-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span class="muted-label">Education</span></div>
+              <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+              <p class="accent-text">United International University · Dhaka</p>
+              <div class="education-meta"><span>Graduated: 2026</span><span>CGPA: 3.12 / 4.00</span></div>
+              <p class="card-description">Academic foundations in algorithms, databases, software engineering, and computing systems.</p>
+            </div>
+            <div class="education-card panel">
+              <div class="card-topline"><span class="mini-icon purple"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span><span class="muted-label">Undergraduate thesis</span></div>
+              <h3>KG-Mamba: Medical Question Answering System</h3>
+              <p class="card-description">Explored knowledge-graph integration and structured fact-checking ideas for improving factual reliability in medical question answering.</p>
+              <div class="tag-row"><span>Knowledge Graphs</span><span>NLP</span><span>RAG</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="engineering">
+      <div class="container">
+        <div class="section-heading section-heading-row reveal">
+          <div><p class="section-kicker">Selected work</p><h2>Engineering <span class="gradient-text">projects.</span></h2></div>
+          <p class="section-intro">A selection of applications and systems I've worked on. Each project represents a chance to practice architecture, implementation, and problem-solving.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <a class="project-image" href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/1.png" alt="EduVerse learning management platform preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+            <div class="project-content"><div class="project-meta"><span>FULL-STACK · LMS</span><span>01</span></div>
+              <h3>EduVerse — LMS &amp; Collaboration Platform</h3>
+              <p>A learning and collaboration platform with role-aware workflows and REST APIs. The project includes Laravel Sanctum authentication and a multi-role access-control structure.</p>
+              <div class="tag-row"><span>Laravel</span><span>React</span><span>Sanctum</span><span>RBAC</span></div>
+              <div class="project-actions"><a href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/CoderShanto/EduVerse/tree/main" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <a class="project-image" href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/3.png" alt="FashionX e-commerce platform preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+            <div class="project-content"><div class="project-meta"><span>FULL-STACK · E-COMMERCE</span><span>02</span></div>
+              <h3>FashionX — E-Commerce Platform</h3>
+              <p>An e-commerce application covering product discovery and order workflows, with a rule-based recommendation concept informed by user behaviour.</p>
+              <div class="tag-row"><span>Laravel</span><span>React</span><span>PostgreSQL</span><span>Analytics</span></div>
+              <div class="project-actions"><a href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/CoderShanto/laravel-react-ecommerce" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <a class="project-image" href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer"><img src="assets/2.png" alt="DocScheduler appointment management preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+            <div class="project-content"><div class="project-meta"><span>MERN · BOOKING</span><span>03</span></div>
+              <h3>DocScheduler — Appointment Management</h3>
+              <p>A patient-doctor appointment workflow with role-based access, media handling, and online payment integration.</p>
+              <div class="tag-row"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></div>
+              <div class="project-actions"><a href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/CoderShanto/DocScheduler-Appointment-Management-System" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <a class="project-image" href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/assetflow.png" alt="AssetFlow asset management preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
+            <div class="project-content"><div class="project-meta"><span>SPRING BOOT · MANAGEMENT</span><span>04</span></div>
+              <h3>AssetFlow — Asset Management</h3>
+              <p>An organizational asset-management system with JWT-based authentication and workflows for tracking assets through their lifecycle.</p>
+              <div class="tag-row"><span>Spring Boot</span><span>JWT</span><span>PostgreSQL</span><span>REST API</span></div>
+              <div class="project-actions"><a href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/CoderShanto/assetflow-management-system" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+          <article class="project-card project-card-featured reveal">
+            <div class="project-placeholder"><span class="placeholder-symbol"><i class="fa-solid fa-building-circle-check" aria-hidden="true"></i></span><span>IN PROGRESS</span></div>
+            <div class="project-content"><div class="project-meta"><span>AI · SAAS · WORKFLOW</span><span>05</span></div>
+              <h3>OmniCore — AI-powered Work Platform</h3>
+              <p>An evolving platform concept for helping distributed teams coordinate projects, clients, knowledge, and business workflows, with an AI-assisted operations direction.</p>
+              <div class="tag-row"><span>Product Engineering</span><span>RBAC</span><span>AI Integration</span><span>Multi-tenancy</span></div>
+              <p class="project-note">Project details and public links will be added when ready to share.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="research">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Research &amp; academic interests</p>
+          <h2>Questions worth <span class="gradient-text">investigating.</span></h2>
+          <p class="section-intro">I am interested in practical and reliable AI systems, especially how retrieval, model adaptation, and structured knowledge can improve language-model outputs.</p>
+        </div>
+        <article class="research-feature panel reveal">
+          <div class="research-art"><div class="research-orb"><i class="fa-solid fa-dna" aria-hidden="true"></i></div><span>AI / NLP · RESEARCH IN PROGRESS</span></div>
+          <div class="research-copy">
+            <div class="project-meta"><span>RESEARCH PROJECT</span><span>01</span></div>
+            <h3>MedQwen</h3>
+            <h4>Balancing Clinical Answer Accuracy and Reference Agreement in Compact Language Models via Concept-Weighted Retrieval</h4>
+            <p>Explores concept-weighted retrieval and model adaptation for compact language models in medical question answering, while examining the trade-off between answer accuracy and reference agreement.</p>
+            <div class="tag-row"><span>Qwen2.5-3B</span><span>Retrieval</span><span>DoRA</span><span>NLI</span><span>Healthcare AI</span></div>
+            <p class="research-status"><i class="fa-regular fa-clock" aria-hidden="true"></i> Research in progress — publication status will be updated as the work develops.</p>
+          </div>
+        </article>
+        <div class="interest-grid">
+          <div class="interest-card panel reveal"><i class="fa-solid fa-brain" aria-hidden="true"></i><h3>Language Models</h3><p>Compact LLMs, model adaptation, evaluation, and responsible application.</p></div>
+          <div class="interest-card panel reveal"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><h3>Retrieval &amp; Knowledge</h3><p>RAG, knowledge graphs, structured evidence, and retrieval quality.</p></div>
+          <div class="interest-card panel reveal"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><h3>Applied AI</h3><p>Building useful AI systems for real workflows and domain-specific problems.</p></div>
+        </div>
+        <p class="research-note">Research interests and project work are presented here; publication and academic profile links will be added when available.</p>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="journal">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Engineering journal</p>
+          <h2>Learn. Document. <span class="gradient-text">Improve.</span></h2>
+          <p class="section-intro">A space for documenting the engineering process—not just finished products. These are the areas I plan to build notes and evidence around.</p>
+        </div>
+        <div class="journal-grid">
+          <article class="journal-card panel reveal">
+            <div class="journal-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></div>
+            <span class="explore-label">TECHNICAL NOTES</span>
+            <h3>Engineering Notes</h3>
+            <p>Practical learning and explanations from building applications and working through backend problems.</p>
+            <div class="tag-row"><span>Laravel &amp; PHP</span><span>React</span><span>Backend Architecture</span><span>Auth &amp; RBAC</span><span>APIs</span><span>Database Design</span></div>
+          </article>
+          <article class="journal-card panel reveal">
+            <div class="journal-icon purple"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+            <span class="explore-label">PROJECT EVIDENCE</span>
+            <h3>Proof of Work</h3>
+            <p>Making implementation decisions easier to understand through clear project documentation and technical evidence.</p>
+            <div class="tag-row"><span>Documentation</span><span>Architecture Diagrams</span><span>API Docs</span><span>Screenshots</span><span>Demos</span></div>
+          </article>
+          <article class="journal-card panel reveal">
+            <div class="journal-icon green"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <span class="explore-label">CONTINUOUS PRACTICE</span>
+            <h3>Problem-solving Journey</h3>
+            <p>Recording approaches, debugging lessons, algorithmic practice, and the reasoning behind solutions.</p>
+            <div class="tag-row"><span>DSA</span><span>OOP</span><span>Debugging</span><span>Problem Analysis</span></div>
+          </article>
+        </div>
+        <p class="journal-footnote">This section is a framework for future notes and write-ups; it does not imply that articles have already been published.</p>
+      </div>
+    </section>
+
+    <!-- <section class="section section-shell" id="beyond">
+
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Beyond the code</p>
+          <h2>Technology, ideas &amp; <span class="gradient-text">the bigger picture.</span></h2>
+          <p class="section-intro">Engineering is my primary professional path. Beyond building software, I enjoy exploring how technology shapes products, industries, and society.</p>
+        </div>
+        <div class="beyond-layout">
+          <article class="beyond-feature panel reveal">
+            <div class="beyond-art"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i><span>CONTENT &amp; RESEARCH JOURNEY</span></div>
+            <div class="beyond-copy">
+              <p class="section-kicker">Building &amp; Beyond</p>
+              <h3>Stories behind technology and innovation.</h3>
+              <p>A research-driven content initiative exploring technology, AI, innovation, businesses, and the ideas shaping our future. The goal is to connect engineering perspectives with evidence-based storytelling.</p>
+              <div class="tag-row"><span>Technology</span><span>AI</span><span>Innovation</span><span>Business &amp; Development</span></div>
+              <p class="project-note">Channel and video links can be added here when published.</p>
+            </div>
+          </article>
+          <div class="beyond-side">
+            <article class="explore-card panel reveal"><div class="explore-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><span class="explore-label">LEARNING TRACK</span><h3>Application Security</h3><p>Developing a security-minded engineering approach through secure authentication, authorization, API security, and practical web security learning.</p><div class="tag-row"><span>OWASP</span><span>API Security</span><span>Secure Coding</span></div></article>
+            <article class="explore-card panel reveal"><div class="explore-icon green"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div><span class="explore-label">ONGOING PRACTICE</span><h3>Curiosity &amp; Problem Solving</h3><p>Continuously strengthening computer science fundamentals, analytical thinking, and the ability to learn unfamiliar technologies.</p><div class="tag-row"><span>DSA</span><span>OOP</span><span>Learning</span></div></article>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+
+
+<section class="section section-shell" id="case-studies">
+    <div class="section-heading">
+        <div>
+            <span class="section-kicker">HOW I ENGINEER</span>
+            <h2>Engineering Case Studies</h2>
+        </div>
+        <p class="section-intro">
+            A closer look at how I approach technical challenges,
+            make engineering decisions, and build practical solutions.
+        </p>
+    </div>
+
+    <div class="explore-grid">
+
+        <!-- Case Study 01 -->
+        <article class="explore-card panel">
+            <div class="explore-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+
+            <span class="explore-label">BACKEND ENGINEERING</span>
+
+            <h3>Designing Role-Based Access Control</h3>
+
+            <p class="project-note">
+                EduVerse — LMS & Collaboration Platform
+            </p>
+
+            <div class="case-study-content">
+                <div>
+                    <strong>Challenge</strong>
+                    <p>
+                        Different users such as students, teachers,
+                        and administrators require different levels
+                        of access across the platform.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Approach</strong>
+                    <p>
+                        Structured role-based authorization and
+                        protected backend routes to control access
+                        to platform resources.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Engineering Focus</strong>
+                    <p>
+                        Authentication, authorization, middleware,
+                        and permission management.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tag-row">
+                <span>Laravel</span>
+                <span>React</span>
+                <span>RBAC</span>
+                <span>Sanctum</span>
+            </div>
+        </article>
+
+        <!-- Case Study 02 -->
+        <article class="explore-card panel">
+            <div class="explore-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+
+            <span class="explore-label">FULL-STACK ENGINEERING</span>
+
+            <h3>Building a Role-Based Appointment Workflow</h3>
+
+            <p class="project-note">
+                DocScheduler — Appointment Management System
+            </p>
+
+            <div class="case-study-content">
+                <div>
+                    <strong>Challenge</strong>
+                    <p>
+                        An appointment platform needs to coordinate
+                        different user roles and manage appointment
+                        related operations.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Approach</strong>
+                    <p>
+                        Developed a full-stack application with
+                        role-based access and backend API integration
+                        to support appointment workflows.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Engineering Focus</strong>
+                    <p>
+                        API development, authentication, database
+                        operations, and media handling.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tag-row">
+                <span>MongoDB</span>
+                <span>Express.js</span>
+                <span>React</span>
+                <span>Node.js</span>
+            </div>
+        </article>
+
+        <!-- Case Study 03 -->
+        <article class="explore-card panel">
+            <div class="explore-icon">
+                <i class="fas fa-code"></i>
+            </div>
+
+            <span class="explore-label">API ENGINEERING</span>
+
+            <h3>Structuring Backend APIs and Authentication</h3>
+
+            <p class="project-note">
+                AssetFlow — Asset Management System
+            </p>
+
+            <div class="case-study-content">
+                <div>
+                    <strong>Challenge</strong>
+                    <p>
+                        A backend application needs a consistent
+                        way to expose resources while protecting
+                        operations from unauthorized requests.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Approach</strong>
+                    <p>
+                        Built RESTful backend endpoints with
+                        JWT-based authentication and structured
+                        database integration.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Engineering Focus</strong>
+                    <p>
+                        REST API design, JWT authentication,
+                        backend architecture, and PostgreSQL.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tag-row">
+                <span>Spring Boot</span>
+                <span>JWT</span>
+                <span>PostgreSQL</span>
+                <span>REST API</span>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="section-intro case-study-footer">
+        More engineering challenges and technical breakdowns
+        will be documented as I continue building software.
+    </p>
+</section>
+
+
+    <section class="section section-shell contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel panel reveal">
+          <p class="section-kicker">Have a project or an idea?</p>
+          <h2>Let's connect and <span class="gradient-text">build something meaningful.</span></h2>
+          <p class="contact-copy">I'm open to discussing software engineering opportunities, research conversations, and thoughtful collaborations.</p>
+          <a class="button button-primary" href="mailto:mahmudhasanshanto992@gmail.com">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <div class="contact-socials">
+            <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/md-mahmud-hasan-shanto-614b37224/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://leetcode.com/u/sshanto12344321/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fa-solid fa-code" aria-hidden="true"></i></a>
+            <a href="mailto:mahmudhasanshanto992@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#home">shanto<span>.dev</span></a>
+      <p>© <span id="year"></span> Mahmudul Hasan Shanto. Built with curiosity and purpose.</p>
+      <a href="#home" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (() => {
+      const themeButton = document.querySelector('.theme-toggle');
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.body.dataset.theme = savedTheme;
+      }
+
+      function updateThemeButton() {
+        const light = document.body.dataset.theme === 'light';
+        themeButton.innerHTML = light
+          ? '<i class="fa-regular fa-sun" aria-hidden="true"></i>'
+          : '<i class="fa-regular fa-moon" aria-hidden="true"></i>';
+        themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+      }
+
+      updateThemeButton();
+      themeButton.addEventListener('click', () => {
+        document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('portfolio-theme', document.body.dataset.theme);
+        updateThemeButton();
+      });
+
+      const menuToggle = document.querySelector('.menu-toggle');
+      const menu = document.querySelector('.menu');
+
+      function closeMenu() {
+        menu.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      }
+
+      menuToggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        menuToggle.innerHTML = open
+          ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+          : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      });
+
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMenu();
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 760) closeMenu();
+      });
+
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealElements.forEach(element => revealObserver.observe(element));
+      } else {
+        revealElements.forEach(element => element.classList.add('is-visible'));
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Decorative Three.js background. The page remains usable without WebGL.
+      const canvas = document.getElementById('bg-canvas');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.THREE && canvas && !prefersReducedMotion) {
+        try {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 300);
+          camera.position.z = 42;
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+
+          const geometry = new THREE.IcosahedronGeometry(13, 1);
+          const material = new THREE.MeshBasicMaterial({
+            color: 0x35d6d0, wireframe: true, transparent: true, opacity: 0.075
+          });
+          const shape = new THREE.Mesh(geometry, material);
+          shape.position.set(19, -3, -8);
+          scene.add(shape);
+
+          const points = new THREE.BufferGeometry();
+          const count = 850;
+          const positions = new Float32Array(count * 3);
+          for (let i = 0; i < positions.length; i += 3) {
+            positions[i] = (Math.random() - 0.5) * 130;
+            positions[i + 1] = (Math.random() - 0.5) * 100;
+            positions[i + 2] = (Math.random() - 0.5) * 80;
+          }
+          points.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          const stars = new THREE.Points(points, new THREE.PointsMaterial({
+            color: 0x8ba5c8, size: 0.12, transparent: true, opacity: 0.55
+          }));
+          scene.add(stars);
+
+          let frameId = null;
+          let running = false;
+
+          function animate() {
+            if (!running || document.hidden) return;
+            shape.rotation.x += 0.0008;
+            shape.rotation.y += 0.0012;
+            stars.rotation.y += 0.00008;
+            renderer.render(scene, camera);
+            frameId = requestAnimationFrame(animate);
+          }
+
+          function startAnimation() {
+            if (running || document.hidden) return;
+            running = true;
+            animate();
+          }
+
+          function stopAnimation() {
+            running = false;
+            if (frameId !== null) cancelAnimationFrame(frameId);
+            frameId = null;
+          }
+
+          startAnimation();
+          window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopAnimation();
+            else startAnimation();
+          });
+        } catch (error) {
+          console.warn('Decorative background could not be initialized.', error);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
