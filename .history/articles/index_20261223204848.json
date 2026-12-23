@@ -1,0 +1,32 @@
+{
+  "posts": [
+    {
+      "slug": "laravel-service-container",
+      "file": "laravel-service-container.md",
+      "title": "Demystifying the Laravel Service Container",
+      "category": "Backend · Laravel",
+      "date": "today",
+      "readTime": "6 min read",
+      "excerpt": "How dependency injection and the service container keep large Laravel apps testable and decoupled — with practical binding examples."
+    },
+    {
+      "slug": "n-plus-one-query",
+      "file": "n-plus-one-query.md",
+      "title": "Killing the N+1 Query Problem in Laravel",
+      "category": "Performance · Databases",
+      "date": "today",
+      "readTime": "5 min read",
+      "excerpt": "A hands-on look at how Eloquent accidentally fires hundreds of queries, and how eager loading fixes it — measured, not guessed."
+    },
+    {
+  "slug": "laravel-react-application-security",
+  "file": "laravel-react-application-security.md",
+  "title": "Securing Laravel + React Applications: XSS, CSRF & Backend Security",
+  "category": "Backend · Application Security",
+  "date": "2026-12-23",
+  "readTime": "10 min read",
+  "excerpt": "A practical exploration of XSS, CSRF, Laravel Sanctum, output encoding, authentication, authorization, and backend security practices for Laravel + React applications."
+}
+
+  ]
+}

@@ -17,6 +17,16 @@
       "date": "today",
       "readTime": "5 min read",
       "excerpt": "A hands-on look at how Eloquent accidentally fires hundreds of queries, and how eager loading fixes it — measured, not guessed."
-    }
+    },
+    {
+  "slug": "laravel-react-application-security",
+  "file": "laravel-react-application-security.md",
+  "title": "Securing Laravel + React Applications: XSS, CSRF & Backend Security",
+  "category": "Backend · Application Security",
+  "date": "2026-12-23",
+  "readTime": "10 min read",
+  "excerpt": "A practical exploration of XSS, CSRF, Laravel Sanctum, output encoding, authentication, authorization, and backend security practices for Laravel + React applications."
+}
+
   ]
 }
