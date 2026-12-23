@@ -26,6 +26,15 @@
   "date": "2026-12-23",
   "readTime": "10 min read",
   "excerpt": "A practical exploration of XSS, CSRF, Laravel Sanctum, output encoding, authentication, authorization, and backend security practices for Laravel + React applications."
+},
+{
+  "slug": "secure-appointment-booking-backend-mern",
+  "file": "secure-appointment-booking-backend-mern.md",
+  "title": "Designing a Secure Appointment Booking Backend: Authentication, Access Control & Double-Booking Prevention with MERN",
+  "category": "Backend Engineering · System Design · Application Security",
+  "date": "2026-12-23",
+  "readTime": "10 min read",
+  "excerpt": "How I approached authentication, role-based access, appointment availability, and double-booking prevention in Prescripto, with a focus on backend security and production-level reliability."
 }
 
   ]
