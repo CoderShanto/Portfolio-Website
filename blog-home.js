@@ -3,15 +3,13 @@
   const box = document.getElementById('latest-posts');
   if (!box) return;
 
-  // ===== AUTO DATE & TIME FUNCTION =====
-  const fmtWithTime = (d) => {
+  // ===== AUTO DATE FUNCTION =====
+  const fmt = (d) => {
     const dateObj = (!d || d.toLowerCase() === 'today') ? new Date() : new Date(d);
-    return dateObj.toLocaleString('en-US', {
+    return dateObj.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+      day: 'numeric'
     });
   };
   // ======================================
@@ -24,7 +22,7 @@
           <span class="pc-cat">${p.category}</span>
           <h3>${p.title}</h3>
           <p>${p.excerpt}</p>
-          <div class="pc-foot"><span>${fmtWithTime(p.date)} · ${p.readTime}</span><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="pc-foot"><span>${fmt(p.date)}</span><span>${p.readTime}</span></div>
         </a>`).join('');
     })
     .catch(() => { box.innerHTML = '<p class="post-empty">No articles published yet — add one to <code>articles/index.json</code>.</p>'; });

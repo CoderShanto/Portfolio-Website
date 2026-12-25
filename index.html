@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahmudul Hasan Shanto | Software Engineer & AI Researcher</title>
+  <meta name="claude:search" content="Portfolio website of a full-stack software engineer and applied AI researcher. The first screen is a draggable 3D map linking projects to the technologies they use; picking a technology lights up the matching projects. Below are project screens, an exploded 3D architecture stack, laptops that open on scroll, a DNA helix, a server rack, a globe, research, certifications and contact links.">
   <meta name="description" content="Mahmudul Hasan Shanto — Full-Stack Software Engineer & Applied AI researcher. Laravel, React, Node.js, local LLMs, RAG & secure systems.">
-  <meta name="theme-color" content="#070a11">
+  <meta name="theme-color" content="#090c1c">
   <meta property="og:title" content="Mahmudul Hasan Shanto | Software Engineer & AI Researcher">
   <meta property="og:description" content="Full-stack engineering, backend systems, and applied AI research.">
   <meta property="og:type" content="website">
-  <title>Mahmudul Hasan Shanto | Software Engineer & AI Researcher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="blog.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-<body data-theme="dark">
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<body data-theme="dark" class="home">
+  <a class="skip" href="#about">Skip to content</a>
 
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
@@ -27,7 +27,6 @@
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
       <ul class="menu" id="primary-menu">
-        <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#engineering">Engineering</a></li>
         <li><a href="#research">Research &amp; AI</a></li>
@@ -42,26 +41,16 @@
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero section-shell" id="home">
-      <div class="hero-grid container">
-        <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="status-dot"></span> Full-Stack Engineer · Applied AI · Dhaka, BD</div>
-          <p class="hero-kicker">Hello, I'm Mahmudul Hasan Shanto</p>
-          <h1>I build reliable software &amp; <span class="gradient-text">intelligent systems.</span></h1>
-          <p class="hero-description">
-            Computer Science graduate crafting secure full-stack applications with Laravel, React and Node.js —
-            and exploring applied AI with local LLMs, RAG and automation to solve real-world problems.
-          </p>
-          <div class="skill-pills" aria-label="Core technologies">
-            <span>Laravel 12</span><span>React</span><span>Node.js</span>
-            <span>TypeScript</span><span>Python</span><span>AI / LLMs</span><span>Docker</span>
-          </div>
+    <!-- HERO: the 3D map is drawn by portfolio-3d.js -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-name"><img src="assets/web/avatar.webp" width="180" height="180" alt="">Mahmudul Hasan Shanto</p>
+          <h1>I build reliable software and intelligent systems.</h1>
+          <p class="hero-description">Computer Science graduate in Dhaka, building secure full-stack applications with Laravel, React and Node.js, and exploring applied AI with local LLMs, RAG and automation.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#engineering">Explore my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="button button-secondary" href="./mahmud-hasan-shanto-cv.pdf" download="Mahmud_Hasan_Shanto_CV.pdf">
-              <i class="fa-solid fa-download" aria-hidden="true"></i> Download CV
-            </a>
+            <a class="button button-primary" href="#engineering">See my work</a>
+            <a class="button button-secondary" href="./mahmud-hasan-shanto-cv.pdf" download="Mahmud_Hasan_Shanto_CV.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
           </div>
           <div class="hero-links">
             <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
@@ -70,135 +59,138 @@
             <a href="mailto:mahmudhasanshanto992@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email</a>
           </div>
         </div>
-        <div class="hero-visual reveal">
-          <div class="portrait-frame tilt-card">
-            <div class="portrait-orbit orbit-one"></div>
-            <div class="portrait-orbit orbit-two"></div>
-            <img src="assets/ss.jpg" alt="Portrait of Mahmudul Hasan Shanto" class="profile-image">
-            <div class="portrait-caption"><span class="caption-mark"></span><span>Learning · Building · Researching</span></div>
+
+        <div class="map">
+          <div class="map-stage" id="map-stage">
+            <canvas id="map-canvas" aria-hidden="true"></canvas>
+            <div class="map-labels" id="map-labels"></div>
           </div>
-          <div class="floating-note note-top"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Full-stack<br>engineering</span></div>
-          <div class="floating-note note-bottom"><i class="fa-solid fa-brain" aria-hidden="true"></i><span>Local LLMs<br>&amp; RAG</span></div>
+          <div class="map-panel">
+            <p class="map-result" id="map-result" aria-live="polite"></p>
+            <div class="map-chips" id="map-chips" role="group" aria-label="Find projects by technology"></div>
+          </div>
         </div>
       </div>
-
-      <!-- STATS STRIP (from CV) -->
-      <!-- <div class="stats container reveal">
-        <div class="stat"><b>150+</b><span>LeetCode solved</span></div>
-        <div class="stat"><b>3.12</b><span>CGPA / 4.00</span></div>
-        <div class="stat"><b>25%</b><span>Merit scholarship</span></div>
-        <div class="stat"><b>4+</b><span>Full-stack projects</span></div>
-      </div> -->
-      <a class="scroll-cue" href="#about"><span></span> Scroll to explore</a>
     </section>
 
     <!-- ABOUT -->
-    <section class="section section-shell" id="about">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">A little about me</p>
-          <h2>Curious by nature.<br><span class="gradient-text">Engineer by practice.</span></h2>
-          <p class="section-intro">I enjoy understanding how systems work, turning ideas into practical products, and continuously improving the way I solve problems.</p>
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="portrait" data-tilt>
+          <div class="portrait-back" aria-hidden="true"></div>
+          <div class="portrait-photo" data-name="Shanto"><img src="assets/web/portrait.webp" width="740" height="604" alt="Portrait of Mahmudul Hasan Shanto"></div>
         </div>
-        <div class="about-layout">
-          <div class="about-story panel reveal">
-            <p>
-              I'm Mahmudul Hasan Shanto, a Computer Science &amp; Engineering graduate from United International
-              University. My focus is full-stack software engineering — backend development, API design,
-              authentication, authorization, database-driven applications and maintainable architecture.
-            </p>
-            <p>
-              Alongside engineering, I explore applied AI: local LLMs (Qwen 2.5), retrieval-augmented generation,
-              AI agents and workflow automation with n8n — and I communicate what I learn through research and content.
-            </p>
-            <div class="focus-list">
-              <div><span class="focus-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span><b>Full-stack Engineering</b><small>Backend systems, REST APIs, React frontends, product development.</small></span></div>
-              <div><span class="focus-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span><span><b>AI &amp; Applied Research</b><small>Local LLMs, RAG, Agentic workflows, FAISS vector search.</small></span></div>
-              <div><span class="focus-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span><b>Security-minded Engineering</b><small>JWT, Sanctum, RBAC, OWASP-aware secure coding.</small></span></div>
-              <div><span class="focus-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span><span><b>Problem Solving</b><small>DSA, OOP, system design, 150+ LeetCode problems.</small></span></div>
-            </div>
-          </div>
-          <aside class="about-side reveal">
-            <div class="education-card panel">
-              <div class="card-topline"><span class="mini-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span class="muted-label">Education</span></div>
-              <h3>B.Sc. in Computer Science &amp; Engineering</h3>
-              <p class="accent-text">United International University · Dhaka</p>
-              <div class="education-meta"><span>Oct 2021 – Feb 2026</span><span>CGPA 3.12 / 4.00</span><span>25% Merit Scholarship</span></div>
-              <p class="card-description">Algorithms, databases, software engineering, networking and computing systems.</p>
-            </div>
-            <div class="education-card panel">
-              <div class="card-topline"><span class="mini-icon purple"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span><span class="muted-label">Undergraduate thesis</span></div>
-              <h3>KG-Mamba: Medical Question Answering</h3>
-              <p class="card-description">Knowledge-graph integration and structured fact-checking for factual reliability in medical QA.</p>
-              <div class="tag-row"><span>Knowledge Graphs</span><span>NLP</span><span>RAG</span></div>
-            </div>
-          </aside>
+        <div class="about-copy">
+          <h2>Curious by nature, engineer by practice</h2>
+          <p class="lead">I'm a Computer Science &amp; Engineering graduate from United International University. My focus is full-stack software engineering: backend development, API design, authentication, authorization, database-driven applications and maintainable architecture.</p>
+          <p>Alongside engineering, I explore applied AI: local LLMs (Qwen 2.5), retrieval-augmented generation, AI agents and workflow automation with n8n. I communicate what I learn through research and content.</p>
+          <dl class="skills">
+            <div><dt>Full-stack engineering</dt><dd>Laravel 12, React, Node.js, Next.js, TypeScript, REST APIs, Docker</dd></div>
+            <div><dt>AI and applied research</dt><dd>Python, local LLMs, RAG, agentic workflows, FAISS vector search</dd></div>
+            <div><dt>Security-minded engineering</dt><dd>JWT, Sanctum, RBAC, OWASP, SQL injection prevention</dd></div>
+            <div><dt>Problem solving</dt><dd>DSA, OOP, system design, 150+ LeetCode problems</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="container study">
+        <div>
+          <div class="view view-small" data-view="cap" aria-hidden="true"></div>
+          <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+          <p>United International University, Dhaka. Oct 2021 – Feb 2026.</p>
+          <p>CGPA 3.12 / 4.00, with a 25% merit scholarship. Algorithms, databases, software engineering, networking and computing systems.</p>
+        </div>
+        <div id="kg-mamba">
+          <div class="view view-small" data-view="medical" aria-hidden="true"></div>
+          <h3>Undergraduate thesis: KG-Mamba</h3>
+          <p>Medical question answering.</p>
+          <p>Knowledge-graph integration and structured fact-checking for factual reliability in medical QA.</p>
         </div>
       </div>
     </section>
 
     <!-- ENGINEERING -->
-    <section class="section section-shell" id="engineering">
+    <section class="section section-tint" id="engineering">
       <div class="container">
-        <div class="section-heading section-heading-row reveal">
-          <div><p class="section-kicker">Selected work</p><h2>Engineering <span class="gradient-text">projects.</span></h2></div>
-          <p class="section-intro">Applications and systems I've built — each a chance to practice architecture, implementation and problem-solving.</p>
-        </div>
+        <div class="section-heading"><h2>Engineering projects</h2></div>
 
-        <!-- FEATURED: OmniCore -->
-        <article class="project-card project-card-featured reveal">
-          <div class="project-placeholder">
-            <span class="placeholder-symbol"><i class="fa-solid fa-building-circle-check" aria-hidden="true"></i></span>
-            <span>FLAGSHIP · IN PROGRESS</span>
+        <article class="flagship" id="omnicore">
+          <div class="stack-scene" aria-hidden="true">
+            <div class="stack" data-open>
+              <div class="plate" style="--i:0"><b>MongoDB</b><span>Isolated per company</span></div>
+              <div class="plate" style="--i:1"><b>FAISS</b><span>Vector search for agentic RAG</span></div>
+              <div class="plate plate-ai" style="--i:2"><b>Qwen 2.5</b><span>Local LLM, the virtual COO</span></div>
+              <div class="plate" style="--i:3"><b>n8n</b><span>Workflow automation</span></div>
+              <div class="plate" style="--i:4"><b>Node.js</b><span>API with JWT injection</span></div>
+              <div class="plate" style="--i:5"><b>React</b><span>Business dashboard</span></div>
+            </div>
           </div>
-          <div class="project-content">
-            <div class="project-meta"><span>AI · SAAS · MULTI-TENANT</span><span>01</span></div>
-            <h3>OmniCore — Enterprise AI Operating System</h3>
-            <p>A multi-tenant AI-powered business platform with company-level data isolation and a "virtual COO" that turns natural-language instructions into business actions — a local Qwen 2.5 LLM wired to backend APIs through n8n workflows, with dynamic JWT token injection and Agentic RAG.</p>
-            <ul class="feature-bullets">
-              <li>Architected multi-tenant data isolation + virtual COO for operations.</li>
-              <li>Local LLM (Qwen 2.5) + n8n → authenticated backend API automation.</li>
-              <li>Agentic RAG, dynamic context pruning &amp; FAISS vector search.</li>
+          <div class="flagship-copy">
+            <p class="status">Flagship project, in progress</p>
+            <h3>OmniCore, an enterprise AI operating system</h3>
+            <p>A multi-tenant AI-powered business platform with company-level data isolation and a "virtual COO" that turns natural-language instructions into business actions.</p>
+            <ul>
+              <li>Multi-tenant data isolation, with a virtual COO for operations.</li>
+              <li>A local Qwen 2.5 LLM wired through n8n to authenticated backend APIs, with dynamic JWT token injection.</li>
+              <li>Agentic RAG, dynamic context pruning and FAISS vector search.</li>
             </ul>
             <div class="tag-row"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Qwen 2.5</span><span>n8n</span><span>FAISS</span><span>Docker</span></div>
           </div>
         </article>
 
-        <div class="project-grid">
-          <article class="project-card reveal">
-            <a class="project-image" href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/1.png" alt="EduVerse preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
-            <div class="project-content"><div class="project-meta"><span>FULL-STACK · LMS</span><span>02</span></div>
-              <h3>EduVerse — LMS &amp; Collaboration</h3>
-              <p>Role-aware learning platform with Laravel Sanctum auth, RBAC and secure REST APIs.</p>
-              <div class="tag-row"><span>Laravel</span><span>React</span><span>Sanctum</span><span>RBAC</span></div>
-              <div class="project-actions"><a href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer">Live <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/CoderShanto/EduVerse/tree/main" target="_blank" rel="noopener noreferrer">Code <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
+        <div class="cases">
+          <article class="case" id="eduverse">
+            <div class="rig-view" data-view="device" data-side="right" data-ratio="1.9380" data-src="assets/web/eduverse.webp" data-art="assets/web/eduverse-art.webp" data-art-ratio="1.5"><div class="rig" data-tilt data-turn>
+              <div class="rig-back" aria-hidden="true"></div>
+              <a class="screen" data-name="EduVerse" href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer" style="aspect-ratio:1500/774"><img src="assets/web/eduverse.webp" width="1500" height="774" alt="EduVerse screenshot, opens the live site" loading="lazy"></a>
+              <img class="art" src="assets/web/eduverse-art.webp" width="900" height="600" alt="Illustration of a student learning online" loading="lazy">
+            </div></div>
+            <div class="case-copy">
+              <h3>EduVerse, LMS and collaboration</h3>
+              <p>Role-aware learning platform with course management and secure REST APIs.</p>
+              <ul><li>Authentication and RBAC built on Laravel Sanctum.</li><li>Collaboration workflows: idea submission, team formation and project validation.</li></ul>
+              <div class="tag-row"><span>Laravel</span><span>React</span><span>MySQL</span><span>PostgreSQL</span><span>Sanctum</span></div>
+              <div class="project-actions"><a href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/CoderShanto/EduVerse/tree/main" target="_blank" rel="noopener noreferrer">Source code</a></div>
             </div>
           </article>
-          <article class="project-card reveal">
-            <a class="project-image" href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/3.png" alt="FashionX preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
-            <div class="project-content"><div class="project-meta"><span>FULL-STACK · E-COMMERCE</span><span>03</span></div>
-              <h3>FashionX — E-Commerce &amp; BI</h3>
-              <p>Product discovery, orders and a behaviour-driven recommendation concept.</p>
-              <div class="tag-row"><span>Laravel</span><span>React</span><span>PostgreSQL</span><span>Analytics</span></div>
-              <div class="project-actions"><a href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer">Live <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/CoderShanto/laravel-react-ecommerce" target="_blank" rel="noopener noreferrer">Code <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
+          <article class="case" id="fashionx">
+            <div class="rig-view" data-view="device" data-side="left" data-ratio="2.0188" data-src="assets/web/fashionx.webp" data-art="assets/web/fashionx-art.webp" data-art-ratio="0.6667"><div class="rig" data-tilt data-turn>
+              <div class="rig-back" aria-hidden="true"></div>
+              <a class="screen" data-name="FashionX" href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer" style="aspect-ratio:1500/743"><img src="assets/web/fashionx.webp" width="1500" height="743" alt="FashionX screenshot, opens the live site" loading="lazy"></a>
+              <img class="art" src="assets/web/fashionx-art.webp" width="640" height="960" alt="Illustration of shopping on a phone" loading="lazy">
+            </div></div>
+            <div class="case-copy">
+              <h3>FashionX, e‑commerce and BI</h3>
+              <p>Full-stack store with product discovery, secure authentication, cart and order management.</p>
+              <ul><li>Custom recommendations from user searches, clicks and purchase history.</li><li>Database schemas and Eloquent relationships validated through API testing.</li></ul>
+              <div class="tag-row"><span>Laravel</span><span>React</span><span>MySQL</span><span>PostgreSQL</span><span>Sanctum</span></div>
+              <div class="project-actions"><a href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/CoderShanto/laravel-react-ecommerce" target="_blank" rel="noopener noreferrer">Source code</a></div>
             </div>
           </article>
-          <article class="project-card reveal">
-            <a class="project-image" href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer"><img src="assets/2.png" alt="DocScheduler preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
-            <div class="project-content"><div class="project-meta"><span>MERN · BOOKING</span><span>04</span></div>
-              <h3>DocScheduler — Appointments</h3>
-              <p>Patient–doctor booking with JWT, RBAC, Cloudinary media and payments.</p>
-              <div class="tag-row"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></div>
-              <div class="project-actions"><a href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer">Live <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/CoderShanto/DocScheduler-Appointment-Management-System" target="_blank" rel="noopener noreferrer">Code <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
+          <article class="case" id="docscheduler">
+            <div class="rig-view" data-view="device" data-side="right" data-ratio="2.0464" data-src="assets/web/docscheduler.webp" data-art="assets/web/docscheduler-art.webp" data-art-ratio="0.6667"><div class="rig" data-tilt data-turn>
+              <div class="rig-back" aria-hidden="true"></div>
+              <a class="screen" data-name="DocScheduler" href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer" style="aspect-ratio:1500/733"><img src="assets/web/docscheduler.webp" width="1500" height="733" alt="DocScheduler screenshot, opens the live site" loading="lazy"></a>
+              <img class="art" src="assets/web/docscheduler-art.webp" width="640" height="960" alt="Illustration of an online doctor consultation" loading="lazy">
+            </div></div>
+            <div class="case-copy">
+              <h3>DocScheduler, doctor appointments</h3>
+              <p>Appointment booking platform that connects patients and doctors.</p>
+              <ul><li>JWT authentication, RBAC and REST APIs for secure appointment workflows.</li><li>Cloudinary media management and external payment services.</li></ul>
+              <div class="tag-row"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>Tailwind CSS</span></div>
+              <div class="project-actions"><a href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/CoderShanto/DocScheduler-Appointment-Management-System" target="_blank" rel="noopener noreferrer">Source code</a></div>
             </div>
           </article>
-          <article class="project-card reveal">
-            <a class="project-image" href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="assets/assetflow.png" alt="AssetFlow preview" loading="lazy"><span class="image-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a>
-            <div class="project-content"><div class="project-meta"><span>SPRING BOOT · ASSETS</span><span>05</span></div>
-              <h3>AssetFlow — Asset Management</h3>
+          <article class="case" id="assetflow">
+            <div class="rig-view" data-view="device" data-side="left" data-ratio="1.5000" data-src="assets/web/assetflow.webp"><div class="rig" data-tilt data-turn>
+              <div class="rig-back" aria-hidden="true"></div>
+              <a class="screen" data-name="AssetFlow" href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer" style="aspect-ratio:1500/1000"><img src="assets/web/assetflow.webp" width="1500" height="1000" alt="AssetFlow workflow illustration, opens the live site" loading="lazy"></a>
+            </div></div>
+            <div class="case-copy">
+              <h3>AssetFlow, asset management</h3>
               <p>JWT-secured asset lifecycle tracking with structured REST APIs.</p>
+              
               <div class="tag-row"><span>Spring Boot</span><span>JWT</span><span>PostgreSQL</span><span>REST</span></div>
-              <div class="project-actions"><a href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/CoderShanto/assetflow-management-system" target="_blank" rel="noopener noreferrer">Code <i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
+              <div class="project-actions"><a href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/CoderShanto/assetflow-management-system" target="_blank" rel="noopener noreferrer">Source code</a></div>
             </div>
           </article>
         </div>
@@ -206,77 +198,84 @@
     </section>
 
     <!-- RESEARCH -->
-    <section class="section section-shell" id="research">
+    <section class="section" id="research">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Research &amp; academic interests</p>
-          <h2>Questions worth <span class="gradient-text">investigating.</span></h2>
-          <p class="section-intro">Practical, reliable AI — how retrieval, model adaptation and structured knowledge improve language-model outputs.</p>
+        <div class="section-heading">
+          <h2>Research on practical, reliable AI</h2>
+          <p class="section-intro">How retrieval, model adaptation and structured knowledge improve language-model outputs.</p>
         </div>
-        <article class="research-feature panel reveal">
-          <div class="research-art"><div class="research-orb"><i class="fa-solid fa-dna" aria-hidden="true"></i></div><span>AI / NLP · RESEARCH IN PROGRESS</span></div>
-          <div class="research-copy">
-            <div class="project-meta"><span>RESEARCH PROJECT</span><span>01</span></div>
-            <h3>MedQwen</h3>
-            <h4>Balancing Clinical Answer Accuracy and Reference Agreement in Compact Language Models via Concept-Weighted Retrieval</h4>
-            <p>Concept-weighted retrieval and model adaptation for compact LLMs in medical QA, examining the trade-off between answer accuracy and reference agreement.</p>
-            <div class="tag-row"><span>Qwen2.5-3B</span><span>Retrieval</span><span>DoRA</span><span>NLI</span><span>Healthcare AI</span></div>
-            <p class="research-status"><i class="fa-regular fa-clock" aria-hidden="true"></i> In progress — publication status updated as the work develops.</p>
+        <div class="view view-helix" data-view="helix" aria-hidden="true"></div>
+        <article id="medqwen" class="paper">
+          <div class="pipeline" role="img" aria-label="MedQwen pipeline: a medical question goes to concept-weighted retrieval, then to Qwen2.5-3B adapted with DoRA, which writes an answer that is compared with a reference">
+            <div class="sheet"><b>Question</b><i style="--w:88%"></i><i style="--w:64%"></i></div>
+            <div class="sheet"><b>Concept-weighted retrieval</b><i class="hit" style="--w:92%"></i><i style="--w:46%"></i><i class="hit" style="--w:70%"></i><i style="--w:30%"></i></div>
+            <div class="sheet"><b>Qwen2.5-3B with DoRA</b><div class="cells"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+            <div class="sheet"><b>Answer against reference</b><i class="hit" style="--w:84%"></i><i class="hit" style="--w:58%"></i><i style="--w:74%"></i></div>
+          </div>
+          <div class="paper-copy">
+            <div>
+              <h3>MedQwen</h3>
+              <p class="paper-title">Balancing Clinical Answer Accuracy and Reference Agreement in Compact Language Models via Concept-Weighted Retrieval</p>
+            </div>
+            <div>
+              <p>Concept-weighted retrieval and model adaptation for compact LLMs in medical QA, examining the trade-off between answer accuracy and reference agreement.</p>
+              <div class="tag-row"><span>Qwen2.5-3B</span><span>Retrieval</span><span>DoRA</span><span>NLI</span><span>Healthcare AI</span></div>
+              <p class="status">In progress. Publication status is updated as the work develops.</p>
+            </div>
           </div>
         </article>
-        <div class="interest-grid">
-          <div class="interest-card panel reveal"><i class="fa-solid fa-brain" aria-hidden="true"></i><h3>Language Models</h3><p>Compact LLMs, adaptation, evaluation, responsible use.</p></div>
-          <div class="interest-card panel reveal"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><h3>Retrieval &amp; Knowledge</h3><p>RAG, knowledge graphs, structured evidence, retrieval quality.</p></div>
-          <div class="interest-card panel reveal"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><h3>Applied AI</h3><p>Useful AI systems for real workflows and domain problems.</p></div>
-        </div>
+        <dl class="skills interests">
+          <div><dt>Language models</dt><dd>Compact LLMs, adaptation, evaluation, responsible use.</dd></div>
+          <div><dt>Retrieval and knowledge</dt><dd>RAG, knowledge graphs, structured evidence, retrieval quality.</dd></div>
+          <div><dt>Applied AI</dt><dd>Useful AI systems for real workflows and domain problems.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- CERTIFICATIONS (from CV) -->
-    <section class="section section-shell" id="certifications">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Credentials</p>
-          <h2>Certifications &amp; <span class="gradient-text">continuous learning.</span></h2>
+    <!-- CERTIFICATIONS -->
+    <section class="section section-tint" id="certifications">
+      <div class="container certs">
+        <div>
+          <h2>Certifications</h2>
+          <div class="view view-rack" data-view="rack" aria-hidden="true"></div>
         </div>
-        <div class="cert-grid">
-          <div class="cert-card panel reveal"><i class="fa-solid fa-network-wired" aria-hidden="true"></i><h3>Cisco CCNA v7.0</h3><p>Introduction to Networks · Switching, Routing &amp; Wireless Essentials</p></div>
-          <div class="cert-card panel reveal"><i class="fa-solid fa-server" aria-hidden="true"></i><h3>Red Hat RH134</h3><p>System Administration II</p></div>
-          <div class="cert-card panel reveal"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><h3>Cyber Security &amp; Ethical Hacking</h3><p>CEHF · United International University</p></div>
-          <div class="cert-card panel reveal"><i class="fa-solid fa-code" aria-hidden="true"></i><h3>Science of Apps</h3><p>PHP &amp; Laravel · Back-End · JavaScript Fundamentals</p></div>
-        </div>
+        <ul>
+          <li><h3>Cisco CCNA v7.0</h3><p>Introduction to Networks; Switching, Routing &amp; Wireless Essentials</p></li>
+          <li><h3>Red Hat RH134</h3><p>System Administration II</p></li>
+          <li><h3>Cyber Security &amp; Ethical Hacking</h3><p>CEHF, United International University</p></li>
+          <li><h3>Science of Apps</h3><p>PHP &amp; Laravel, Back-End, JavaScript Fundamentals</p></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ===== JOURNAL / BLOG PREVIEW (from home-section.html) ===== -->
+    <!-- JOURNAL: filled by blog-home.js -->
     <section class="section section-shell" id="journal">
       <div class="container">
-        <div class="section-heading section-heading-row reveal">
-          <div><p class="section-kicker">Engineering journal</p><h2>Learn. Document. <span class="gradient-text">Improve.</span></h2></div>
-          <a class="button button-secondary" href="blog.html">View all posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <div class="section-heading section-heading-row">
+          <div>
+            <h2>Engineering journal</h2>
+            <a class="button button-secondary" href="blog.html">View all posts</a>
+          </div>
+          <div class="view view-books" data-view="books" aria-hidden="true"></div>
         </div>
-        <div class="post-grid" id="latest-posts">
-          <p class="post-empty">Loading latest articles…</p>
-        </div>
+        <div class="post-grid" id="latest-posts"><p class="post-empty">Loading latest articles…</p></div>
       </div>
     </section>
-    <!-- ===== /JOURNAL ===== -->
 
     <!-- CONTACT -->
-    <section class="section section-shell contact-section" id="contact">
-      <div class="container">
-        <div class="contact-panel panel reveal">
-          <p class="section-kicker">Have a project or an idea?</p>
-          <h2>Let's connect and <span class="gradient-text">build something meaningful.</span></h2>
-          <p class="contact-copy">Open to full-stack engineering roles, research conversations and thoughtful collaborations. Remote &amp; relocation friendly.</p>
-          <a class="button button-primary" href="mailto:mahmudhasanshanto992@gmail.com">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <div class="contact-socials">
-            <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-            <a href="https://www.linkedin.com/in/md-mahmud-hasan-shanto-614b37224/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-            <a href="https://leetcode.com/u/sshanto12344321/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fa-solid fa-code" aria-hidden="true"></i></a>
-            <a href="mailto:mahmudhasanshanto992@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
-          </div>
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+        <h2>Let's build something meaningful</h2>
+        <p>Open to full-stack engineering roles, research conversations and thoughtful collaborations. Remote and relocation friendly.</p>
+        <a class="contact-mail" href="mailto:mahmudhasanshanto992@gmail.com">mahmudhasanshanto992@gmail.com</a>
+        <div class="hero-links">
+          <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/md-mahmud-hasan-shanto-614b37224/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a href="https://leetcode.com/u/sshanto12344321/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code" aria-hidden="true"></i> LeetCode</a>
         </div>
+        </div>
+        <div class="view view-globe" data-view="globe" role="img" aria-label="Globe with Dhaka marked"></div>
       </div>
     </section>
   </main>
@@ -284,82 +283,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="logo" href="#home">shanto<span>.dev</span></a>
-      <p>© <span id="year"></span> Mahmudul Hasan Shanto. Built with curiosity and purpose.</p>
-      <a href="#home" class="back-top">Back to top ↑</a>
+      <p>© <span id="year">2026</span> Mahmudul Hasan Shanto</p>
+      <a href="#home" class="back-top">Back to top</a>
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="scenes-3d.js" defer></script>
+  <script src="portfolio-3d.js" defer></script>
   <script src="blog-home.js" defer></script>
-  <script>
-    (() => {
-      const themeButton = document.querySelector('.theme-toggle');
-      const saved = localStorage.getItem('portfolio-theme');
-      if (saved === 'light' || saved === 'dark') document.body.dataset.theme = saved;
-      const setBtn = () => {
-        const light = document.body.dataset.theme === 'light';
-        themeButton.innerHTML = light ? '<i class="fa-regular fa-sun" aria-hidden="true"></i>' : '<i class="fa-regular fa-moon" aria-hidden="true"></i>';
-        themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-      };
-      setBtn();
-      themeButton.addEventListener('click', () => {
-        document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('portfolio-theme', document.body.dataset.theme); setBtn();
-      });
-
-      const menuToggle = document.querySelector('.menu-toggle');
-      const menu = document.querySelector('.menu');
-      const closeMenu = () => { menu.classList.remove('is-open'); menuToggle.setAttribute('aria-expanded','false'); menuToggle.innerHTML='<i class="fa-solid fa-bars" aria-hidden="true"></i>'; };
-      menuToggle.addEventListener('click', () => {
-        const open = menu.classList.toggle('is-open');
-        menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.innerHTML = open ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-      });
-      menu.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMenu));
-
-      const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
-        reveals.forEach(r => io.observe(r));
-      } else reveals.forEach(r => r.classList.add('is-visible'));
-
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      // 3D tilt
-      document.querySelectorAll('.tilt-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - .5) * -10;
-          const ry = ((e.clientX - r.left) / r.width - .5) * 10;
-          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`;
-        });
-        card.addEventListener('mouseleave', () => { card.style.transition='transform .5s ease'; card.style.transform='perspective(900px) rotateX(0) rotateY(0)'; });
-        card.addEventListener('mouseenter', () => { card.style.transition='transform .1s ease'; });
-      });
-
-      // Three.js background
-      const canvas = document.getElementById('bg-canvas');
-      if (window.THREE && canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        try {
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(65, innerWidth/innerHeight, .1, 300); camera.position.z = 42;
-          const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
-          renderer.setPixelRatio(Math.min(devicePixelRatio||1, 1.6)); renderer.setSize(innerWidth, innerHeight);
-          const shape = new THREE.Mesh(new THREE.IcosahedronGeometry(13,1), new THREE.MeshBasicMaterial({ color:0x63e4df, wireframe:true, transparent:true, opacity:.08 }));
-          shape.position.set(19,-3,-8); scene.add(shape);
-          const pts = new THREE.BufferGeometry(); const n=900; const pos=new Float32Array(n*3);
-          for (let i=0;i<pos.length;i+=3){pos[i]=(Math.random()-.5)*130;pos[i+1]=(Math.random()-.5)*100;pos[i+2]=(Math.random()-.5)*80;}
-          pts.setAttribute('position', new THREE.BufferAttribute(pos,3));
-          const stars = new THREE.Points(pts, new THREE.PointsMaterial({ color:0x8ba5c8, size:.12, transparent:true, opacity:.55 })); scene.add(stars);
-          let mx=0,my=0,tx=0,ty=0,frame;
-          addEventListener('mousemove', e => { mx=(e.clientX-innerWidth/2)*.001; my=(e.clientY-innerHeight/2)*.001; });
-          (function loop(){ shape.rotation.x+=.0008; shape.rotation.y+=.0012; stars.rotation.y+=.00008;
-            tx+=(mx-tx)*.05; ty+=(my-ty)*.05; camera.position.x=tx*4; camera.position.y=-ty*4; camera.lookAt(scene.position);
-            renderer.render(scene,camera); frame=requestAnimationFrame(loop); })();
-          addEventListener('resize', () => { camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
-        } catch(e){ console.warn('Background init failed.', e); }
-      }
-    })();
-  </script>
 </body>
 </html>

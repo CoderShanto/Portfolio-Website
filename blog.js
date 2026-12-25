@@ -15,17 +15,6 @@
     });
   };
 
-  // Date + Time together (e.g., "Dec 22, 2026 · 02:30 PM")
-  const fmtWithTime = (d) => {
-    const dateObj = (!d || d.toLowerCase() === 'today') ? new Date() : new Date(d);
-    return dateObj.toLocaleString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
   // ======================================
 
   let posts = [];
@@ -42,6 +31,14 @@
     localStorage.setItem('portfolio-theme', document.body.dataset.theme); setBtn();
   });
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const mb = document.querySelector('.menu-toggle'), menu = document.querySelector('.menu');
+  mb.addEventListener('click', () => {
+    const open = menu.classList.toggle('is-open');
+    mb.setAttribute('aria-expanded', String(open));
+    mb.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
 
   async function loadPosts() {
     try {
@@ -60,7 +57,7 @@
         <span class="pc-cat">${p.category}</span>
         <h3>${p.title}</h3>
         <p>${p.excerpt}</p>
-        <div class="pc-foot"><span>${fmtWithTime(p.date)} · ${p.readTime}</span><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="pc-foot"><span>${fmt(p.date)}</span><span>${p.readTime}</span></div>
       </a>`).join('');
   }
 
@@ -82,12 +79,15 @@
       
       // এখানে এখন অটোমেটিক ক্যালকুলেট করা 'mins' ব্যবহার হচ্ছে
       document.getElementById('article-meta').innerHTML = `
-        <span><i class="fa-regular fa-calendar"></i> ${fmtWithTime(p.date)}</span>
+        <span><i class="fa-regular fa-calendar"></i> ${fmt(p.date)}</span>
         <span><i class="fa-regular fa-clock"></i> ${mins} min read</span>
       `;
       
       // ৪. মার্কডাউন কে HTML এ কনভার্ট করে দেখানো
       document.getElementById('article-body').innerHTML = marked.parse(md);
+      // The page already shows the title, so drop the one inside the Markdown
+      const first = document.querySelector('#article-body > h1:first-child');
+      if (first) first.remove();
       
       // ৫. ভিউ চেঞ্জ করা এবং উপরে স্ক্রল করা
       listView.hidden = true; 

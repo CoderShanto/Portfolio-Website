@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahmudul Hasan Shanto | Software Engineer & AI Researcher</title>
+  <meta name="claude:search" content="Portfolio website of a full-stack software engineer and applied AI researcher. The first screen is a draggable 3D map linking projects to the technologies they use; picking a technology lights up the matching projects. Below are project screens, an exploded 3D architecture stack, laptops that open on scroll, a DNA helix, a server rack, a globe, research, certifications and contact links.">
+  <meta name="description" content="Mahmudul Hasan Shanto — Full-Stack Software Engineer & Applied AI researcher. Laravel, React, Node.js, local LLMs, RAG & secure systems.">
+  <meta name="theme-color" content="#090c1c">
+  <meta property="og:title" content="Mahmudul Hasan Shanto | Software Engineer & AI Researcher">
+  <meta property="og:description" content="Full-stack engineering, backend systems, and applied AI research.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body data-theme="dark" class="home">
+  <a class="skip" href="#about">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Shanto home">shanto<span>.dev</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="menu" id="primary-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#research">Research &amp; AI</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+        <i class="fa-regular fa-moon" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO: the 3D map is drawn by portfolio-3d.js -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-name"><img src="assets/web/avatar.webp" width="180" height="180" alt="">Mahmudul Hasan Shanto</p>
+          <h1>I build reliable software and intelligent systems.</h1>
+          <p class="hero-description">Computer Science graduate in Dhaka, building secure full-stack applications with Laravel, React and Node.js, and exploring applied AI with local LLMs, RAG and automation.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#engineering">See my work</a>
+            <a class="button button-secondary" href="./mahmud-hasan-shanto-cv.pdf" download="Mahmud_Hasan_Shanto_CV.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
+          </div>
+          <div class="hero-links">
+            <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+            <a href="https://www.linkedin.com/in/md-mahmud-hasan-shanto-614b37224/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <a href="https://leetcode.com/u/sshanto12344321/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code" aria-hidden="true"></i> LeetCode</a>
+            <a href="mailto:mahmudhasanshanto992@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email</a>
+          </div>
+        </div>
+
+        <div class="map">
+          <div class="map-stage" id="map-stage">
+            <canvas id="map-canvas" aria-hidden="true"></canvas>
+            <div class="map-labels" id="map-labels"></div>
+          </div>
+          <div class="map-panel">
+            <p class="map-result" id="map-result" aria-live="polite"></p>
+            <div class="map-chips" id="map-chips" role="group" aria-label="Find projects by technology"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="portrait" data-tilt>
+          <div class="portrait-back" aria-hidden="true"></div>
+          <div class="portrait-photo" data-name="Shanto"><img src="assets/web/portrait.webp" width="740" height="604" alt="Portrait of Mahmudul Hasan Shanto"></div>
+        </div>
+        <div class="about-copy">
+          <h2>Curious by nature, engineer by practice</h2>
+          <p class="lead">I'm a Computer Science &amp; Engineering graduate from United International University. My focus is full-stack software engineering: backend development, API design, authentication, authorization, database-driven applications and maintainable architecture.</p>
+          <p>Alongside engineering, I explore applied AI: local LLMs (Qwen 2.5), retrieval-augmented generation, AI agents and workflow automation with n8n. I communicate what I learn through research and content.</p>
+          <dl class="skills">
+            <div><dt>Full-stack engineering</dt><dd>Laravel 12, React, Node.js, Next.js, TypeScript, REST APIs, Docker</dd></div>
+            <div><dt>AI and applied research</dt><dd>Python, local LLMs, RAG, agentic workflows, FAISS vector search</dd></div>
+            <div><dt>Security-minded engineering</dt><dd>JWT, Sanctum, RBAC, OWASP, SQL injection prevention</dd></div>
+            <div><dt>Problem solving</dt><dd>DSA, OOP, system design, 150+ LeetCode problems</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="container study">
+        <div>
+          <div class="view view-small" data-view="cap" aria-hidden="true"></div>
+          <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+          <p>United International University, Dhaka. Oct 2021 – Feb 2026.</p>
+          <p>CGPA 3.12 / 4.00, with a 25% merit scholarship. Algorithms, databases, software engineering, networking and computing systems.</p>
+        </div>
+        <div id="kg-mamba">
+          <div class="view view-small" data-view="medical" aria-hidden="true"></div>
+          <h3>Undergraduate thesis: KG-Mamba</h3>
+          <p>Medical question answering.</p>
+          <p>Knowledge-graph integration and structured fact-checking for factual reliability in medical QA.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING -->
+    <section class="section section-tint" id="engineering">
+      <div class="container">
+        <div class="section-heading"><h2>Engineering projects</h2></div>
+
+        <article class="flagship" id="omnicore">
+          <div class="stack-scene" aria-hidden="true">
+            <div class="stack" data-open>
+              <div class="plate" style="--i:0"><b>MongoDB</b><span>Isolated per company</span></div>
+              <div class="plate" style="--i:1"><b>FAISS</b><span>Vector search for agentic RAG</span></div>
+              <div class="plate plate-ai" style="--i:2"><b>Qwen 2.5</b><span>Local LLM, the virtual COO</span></div>
+              <div class="plate" style="--i:3"><b>n8n</b><span>Workflow automation</span></div>
+              <div class="plate" style="--i:4"><b>Node.js</b><span>API with JWT injection</span></div>
+              <div class="plate" style="--i:5"><b>React</b><span>Business dashboard</span></div>
+            </div>
+          </div>
+          <div class="flagship-copy">
+            <p class="status">Flagship project, in progress</p>
+            <h3>OmniCore, an enterprise AI operating system</h3>
+            <p>A multi-tenant AI-powered business platform with company-level data isolation and a "virtual COO" that turns natural-language instructions into business actions.</p>
+            <ul>
+              <li>Multi-tenant data isolation, with a virtual COO for operations.</li>
+              <li>A local Qwen 2.5 LLM wired through n8n to authenticated backend APIs, with dynamic JWT token injection.</li>
+              <li>Agentic RAG, dynamic context pruning and FAISS vector search.</li>
+            </ul>
+            <div class="tag-row"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Qwen 2.5</span><span>n8n</span><span>FAISS</span><span>Docker</span></div>
+          </div>
+        </article>
+
+        <div class="cases">
+          <article class="case" id="eduverse">
+            <div class="rig-view" data-view="device" data-side="right" data-ratio="1.9380" data-src="assets/web/eduverse.webp" data-art="assets/web/eduverse-art.webp" data-art-ratio="1.5"><div class="rig" data-tilt data-turn>
+              <div class="rig-back" aria-hidden="true"></div>
+              <a class="screen" data-name="EduVerse" href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer" style="aspect-ratio:1500/774"><img src="assets/web/eduverse.webp" width="1500" height="774" alt="EduVerse screenshot, opens the live site" loading="lazy"></a>
+              <img class="art" src="assets/web/eduverse-art.webp" width="900" height="600" alt="Illustration of a student learning online" loading="lazy">
+            </div></div>
+            <div class="case-copy">
+              <h3>EduVerse, LMS and collaboration</h3>
+              <p>Role-aware learning platform with course management and secure REST APIs.</p>
+              <ul><li>Authentication and RBAC built on Laravel Sanctum.</li><li>Collaboration workflows: idea submission, team formation and project validation.</li></ul>
+              <div class="tag-row"><span>Laravel</span><span>React</span><span>MySQL</span><span>PostgreSQL</span><span>Sanctum</span></div>
+              <div class="project-actions"><a href="https://edu-verse-inky.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/CoderShanto/EduVerse/tree/main" target="_blank" rel="noopener noreferrer">Source code</a></div>
+            </div>
+          </article>
+          <article class="case" id="fashionx">
+            <div class="rig-view" data-view="device" data-side="left" data-ratio="2.0188" data-src="assets/web/fashionx.webp" data-art="assets/web/fashionx-art.webp" data-art-ratio="0.6667"><div class="rig" data-tilt data-turn>
+              <div class="rig-back" aria-hidden="true"></div>
+              <a class="screen" data-name="FashionX" href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer" style="aspect-ratio:1500/743"><img src="assets/web/fashionx.webp" width="1500" height="743" alt="FashionX screenshot, opens the live site" loading="lazy"></a>
+              <img class="art" src="assets/web/fashionx-art.webp" width="640" height="960" alt="Illustration of shopping on a phone" loading="lazy">
+            </div></div>
+            <div class="case-copy">
+              <h3>FashionX, e‑commerce and BI</h3>
+              <p>Full-stack store with product discovery, secure authentication, cart and order management.</p>
+              <ul><li>Custom recommendations from user searches, clicks and purchase history.</li><li>Database schemas and Eloquent relationships validated through API testing.</li></ul>
+              <div class="tag-row"><span>Laravel</span><span>React</span><span>MySQL</span><span>PostgreSQL</span><span>Sanctum</span></div>
+              <div class="project-actions"><a href="https://laravel-react-ecommerce-brown.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/CoderShanto/laravel-react-ecommerce" target="_blank" rel="noopener noreferrer">Source code</a></div>
+            </div>
+          </article>
+          <article class="case" id="docscheduler">
+            <div class="rig-view" data-view="device" data-side="right" data-ratio="2.0464" data-src="assets/web/docscheduler.webp" data-art="assets/web/docscheduler-art.webp" data-art-ratio="0.6667"><div class="rig" data-tilt data-turn>
+              <div class="rig-back" aria-hidden="true"></div>
+              <a class="screen" data-name="DocScheduler" href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer" style="aspect-ratio:1500/733"><img src="assets/web/docscheduler.webp" width="1500" height="733" alt="DocScheduler screenshot, opens the live site" loading="lazy"></a>
+              <img class="art" src="assets/web/docscheduler-art.webp" width="640" height="960" alt="Illustration of an online doctor consultation" loading="lazy">
+            </div></div>
+            <div class="case-copy">
+              <h3>DocScheduler, doctor appointments</h3>
+              <p>Appointment booking platform that connects patients and doctors.</p>
+              <ul><li>JWT authentication, RBAC and REST APIs for secure appointment workflows.</li><li>Cloudinary media management and external payment services.</li></ul>
+              <div class="tag-row"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>Tailwind CSS</span></div>
+              <div class="project-actions"><a href="https://docscheduler-appointment-management-68ha.onrender.com/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/CoderShanto/DocScheduler-Appointment-Management-System" target="_blank" rel="noopener noreferrer">Source code</a></div>
+            </div>
+          </article>
+          <article class="case" id="assetflow">
+            <div class="rig-view" data-view="device" data-side="left" data-ratio="1.5000" data-src="assets/web/assetflow.webp"><div class="rig" data-tilt data-turn>
+              <div class="rig-back" aria-hidden="true"></div>
+              <a class="screen" data-name="AssetFlow" href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer" style="aspect-ratio:1500/1000"><img src="assets/web/assetflow.webp" width="1500" height="1000" alt="AssetFlow workflow illustration, opens the live site" loading="lazy"></a>
+            </div></div>
+            <div class="case-copy">
+              <h3>AssetFlow, asset management</h3>
+              <p>JWT-secured asset lifecycle tracking with structured REST APIs.</p>
+              
+              <div class="tag-row"><span>Spring Boot</span><span>JWT</span><span>PostgreSQL</span><span>REST</span></div>
+              <div class="project-actions"><a href="https://assetflow-management-system.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/CoderShanto/assetflow-management-system" target="_blank" rel="noopener noreferrer">Source code</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Research on practical, reliable AI</h2>
+          <p class="section-intro">How retrieval, model adaptation and structured knowledge improve language-model outputs.</p>
+        </div>
+        <div class="view view-helix" data-view="helix" aria-hidden="true"></div>
+        <article id="medqwen" class="paper">
+          <div class="pipeline" role="img" aria-label="MedQwen pipeline: a medical question goes to concept-weighted retrieval, then to Qwen2.5-3B adapted with DoRA, which writes an answer that is compared with a reference">
+            <div class="sheet"><b>Question</b><i style="--w:88%"></i><i style="--w:64%"></i></div>
+            <div class="sheet"><b>Concept-weighted retrieval</b><i class="hit" style="--w:92%"></i><i style="--w:46%"></i><i class="hit" style="--w:70%"></i><i style="--w:30%"></i></div>
+            <div class="sheet"><b>Qwen2.5-3B with DoRA</b><div class="cells"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+            <div class="sheet"><b>Answer against reference</b><i class="hit" style="--w:84%"></i><i class="hit" style="--w:58%"></i><i style="--w:74%"></i></div>
+          </div>
+          <div class="paper-copy">
+            <div>
+              <h3>MedQwen</h3>
+              <p class="paper-title">Balancing Clinical Answer Accuracy and Reference Agreement in Compact Language Models via Concept-Weighted Retrieval</p>
+            </div>
+            <div>
+              <p>Concept-weighted retrieval and model adaptation for compact LLMs in medical QA, examining the trade-off between answer accuracy and reference agreement.</p>
+              <div class="tag-row"><span>Qwen2.5-3B</span><span>Retrieval</span><span>DoRA</span><span>NLI</span><span>Healthcare AI</span></div>
+              <p class="status">In progress. Publication status is updated as the work develops.</p>
+            </div>
+          </div>
+        </article>
+        <dl class="skills interests">
+          <div><dt>Language models</dt><dd>Compact LLMs, adaptation, evaluation, responsible use.</dd></div>
+          <div><dt>Retrieval and knowledge</dt><dd>RAG, knowledge graphs, structured evidence, retrieval quality.</dd></div>
+          <div><dt>Applied AI</dt><dd>Useful AI systems for real workflows and domain problems.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section section-tint" id="certifications">
+      <div class="container certs">
+        <div>
+          <h2>Certifications</h2>
+          <div class="view view-rack" data-view="rack" aria-hidden="true"></div>
+        </div>
+        <ul>
+          <li><h3>Cisco CCNA v7.0</h3><p>Introduction to Networks; Switching, Routing &amp; Wireless Essentials</p></li>
+          <li><h3>Red Hat RH134</h3><p>System Administration II</p></li>
+          <li><h3>Cyber Security &amp; Ethical Hacking</h3><p>CEHF, United International University</p></li>
+          <li><h3>Science of Apps</h3><p>PHP &amp; Laravel, Back-End, JavaScript Fundamentals</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- JOURNAL: filled by blog-home.js -->
+    <section class="section section-shell" id="journal">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <h2>Engineering journal</h2>
+            <a class="button button-secondary" href="blog.html">View all posts</a>
+          </div>
+          <div class="view view-books" data-view="books" aria-hidden="true"></div>
+        </div>
+        <div class="post-grid" id="latest-posts"><p class="post-empty">Loading latest articles…</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+        <h2>Let's build something meaningful</h2>
+        <p>Open to full-stack engineering roles, research conversations and thoughtful collaborations. Remote and relocation friendly.</p>
+        <a class="contact-mail" href="mailto:mahmudhasanshanto992@gmail.com">mahmudhasanshanto992@gmail.com</a>
+        <div class="hero-links">
+          <a href="https://github.com/CoderShanto" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/md-mahmud-hasan-shanto-614b37224/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a href="https://leetcode.com/u/sshanto12344321/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code" aria-hidden="true"></i> LeetCode</a>
+        </div>
+        </div>
+        <div class="view view-globe" data-view="globe" role="img" aria-label="Globe with Dhaka marked"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#home">shanto<span>.dev</span></a>
+      <p>© <span id="year">2026</span> Mahmudul Hasan Shanto</p>
+      <a href="#home" class="back-top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="scenes-3d.js" defer></script>
+  <script src="portfolio-3d.js" defer></script>
+  <script src="blog-home.js" defer></script>
+</body>
+</html>
